@@ -1,831 +1,736 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>T.V.Narayanan</title>
-<meta name="description" content="">
-<meta name="author" content="">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Narayanan Namboodiri | Senior Graphic & Visual Designer</title>
+  <style>
+    :root {
+      --bg: #f8f6f2;
+      --surface: #ffffff;
+      --navy: #102a43;
+      --blue: #2b6cb0;
+      --red: #c53030;
+      --text: #1f2933;
+      --muted: #486581;
+      --jp-muted: #52606d;
+      --border: #d9e2ec;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
 
-<!-- Favicons
-    ================================================== -->
-<link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="apple-touch-icon" sizes="72x72" href="img/apple-touch-icon-72x72.png">
-<link rel="apple-touch-icon" sizes="114x114" href="img/apple-touch-icon-114x114.png">
+    /* Navigation & Mode Switcher */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      max-width: 1140px;
+      margin: 0 auto;
+      gap: 12px;
+    }
+    .brand { font-weight: 800; font-size: 1.1rem; color: var(--navy); letter-spacing: 0.5px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; font-size: 0.92rem; font-weight: 600; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--navy); }
+    .lang-toggle {
+      display: inline-flex;
+      background: #edf2f7;
+      border-radius: 6px;
+      padding: 3px;
+      border: 1px solid var(--border);
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 4px;
+      color: var(--muted);
+    }
+    .lang-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+    }
 
-<!-- Bootstrap -->
-<link rel="stylesheet" type="text/css"  href="css/bootstrap.css">
-<link rel="stylesheet" type="text/css" href="fonts/font-awesome/css/font-awesome.css">
+    /* Bilingual Visibility Logic */
+    body.mode-en .jp,
+    body.mode-en .jp-inline { display: none; }
 
-<!-- Slider
-    ================================================== -->
-<link href="css/owl.carousel.css" rel="stylesheet" media="screen">
-<link href="css/owl.theme.css" rel="stylesheet" media="screen">
+    body.mode-bi .jp {
+      display: block;
+      font-size: 0.88em;
+      color: var(--jp-muted);
+      margin-top: 6px;
+      padding-top: 5px;
+      border-top: 1px dashed #e2e8f0;
+      line-height: 1.55;
+    }
+    body.mode-bi .hero .jp,
+    body.mode-bi footer .jp {
+      color: #cbd2d9;
+      border-top-color: rgba(255,255,255,0.18);
+    }
+    body.mode-bi .jp-inline {
+      display: inline;
+      font-size: 0.86em;
+      opacity: 0.88;
+      font-weight: 600;
+    }
 
-<!-- Stylesheet
-    ================================================== -->
-<link rel="stylesheet" type="text/css"  href="css/style.css">
-<link rel="stylesheet" type="text/css" href="css/animate.min.css">
-<link href='http://fonts.googleapis.com/css?family=Lato:400,700,900,300' rel='stylesheet' type='text/css'>
-<link href='http://fonts.googleapis.com/css?family=Open+Sans:400,700,800,600,300' rel='stylesheet' type='text/css'>
-<script type="text/javascript" src="js/modernizr.custom.js"></script>
+    /* Hero */
+    .hero {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 72px 20px;
+    }
+    .hero-kicker {
+      font-size: 0.82rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #9fb3c8;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.18;
+      margin-bottom: 14px;
+    }
+    .hero h1 span.accent { color: #63b3ed; }
+    .hero-sub { font-size: 1.08rem; color: #d9e2ec; max-width: 760px; margin-bottom: 26px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .btn-primary { background: #3182ce; color: #ffffff; border: none; }
+    .btn-primary:hover { background: #2b6cb0; }
+    .btn-outline { border: 1px solid #9fb3c8; color: #ffffff; }
 
-<!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
-<!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-<!--[if lt IE 9]>
-      <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
-      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-    <![endif]-->
+    /* Sections */
+    section { padding: 60px 0; border-bottom: 1px solid var(--border); }
+    .sec-tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--red);
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    h2 { font-size: 1.85rem; color: var(--navy); margin-bottom: 10px; }
+    .sec-lead { color: var(--muted); max-width: 760px; margin-bottom: 32px; }
+
+    /* About & Skills Grid */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 6px;
+      padding: 20px;
+    }
+    .card h3 { font-size: 1.05rem; color: var(--navy); margin-bottom: 8px; }
+    .card p { font-size: 0.92rem; color: var(--muted); }
+
+    /* Filterable Portfolio */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+    .work-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .work-card.hidden { display: none; }
+    .work-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: center;
+      background: #102a43;
+      display: block;
+    }
+    .work-body { padding: 18px; flex: 1; }
+    .work-cat {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 4px;
+    }
+    .work-body h3 { font-size: 1.05rem; color: var(--navy); margin-bottom: 6px; }
+    .work-body p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Experience Timeline */
+    .timeline { display: flex; flex-direction: column; gap: 16px; }
+    .role-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 18px 22px;
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 640px) {
+      .role-row { grid-template-columns: 1fr; gap: 6px; }
+    }
+    .role-date { font-weight: 800; color: var(--red); font-size: 0.9rem; }
+    .role-title { font-weight: 700; color: var(--navy); font-size: 1.02rem; }
+    .role-company { font-weight: 600; color: var(--blue); font-size: 0.9rem; margin-bottom: 6px; }
+    .role-desc { font-size: 0.9rem; color: var(--muted); }
+
+    /* Contact Footer & Form */
+    footer {
+      background: #1f2933;
+      color: #e4e7eb;
+      padding: 56px 20px;
+    }
+    .footer-grid {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 36px;
+      align-items: start;
+    }
+    @media (max-width: 768px) {
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+    footer h2 { color: #ffffff; margin-bottom: 10px; }
+    footer p { color: #cbd2d9; font-size: 0.95rem; margin-bottom: 12px; }
+    footer a { color: #90cdf4; font-weight: 600; }
+
+    .contact-form {
+      background: #273440;
+      border: 1px solid #3e4c59;
+      border-radius: 8px;
+      padding: 24px;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #e4e7eb;
+      margin-bottom: 5px;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid #52606d;
+      background: #1f2933;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #63b3ed;
+    }
+    .form-status {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: #9ae6b4;
+      display: none;
+    }
+  </style>
 </head>
-<body>
-<div id="preloader">
-  <div id="status"> <img src="img/preloader.gif" height="64" width="64" alt=""> </div>
-</div>
-<!-- Navigation
-    ==========================================-->
-<nav id="menu" class="navbar navbar-default navbar-fixed-top">
-  <div class="container"> 
-    <!-- Brand and toggle get grouped for better mobile display -->
-    <div class="navbar-header">
-      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
-      <a class="navbar-brand" href="index.html">TV Narayanan<strong></strong></a> </div>
-    
-    <!-- Collect the nav links, forms, and other content for toggling -->
-    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
-      <ul class="nav navbar-nav navbar-right">
-        <li><a href="#home" class="page-scroll">Home</a></li>
-        <li><a href="#about-section" class="page-scroll">About</a></li>
-        <li><a href="#works-section" class="page-scroll">Portfolio</a></li>
-        <li><a href="#services-section" class="page-scroll">Expertise</a></li>
-        <li><a href="#team-section" class="page-scroll">Experience</a></li>
-        <li><a href="#testimonials-section" class="page-scroll">Testimonials</a></li>
-        <li><a href="#contact-section" class="page-scroll">Contact</a></li>
-      </ul>
-    </div>
-    <!-- /.navbar-collapse --> 
-  </div>
-  <!-- /.container-fluid --> 
-</nav>
+<body class="mode-en">
 
-<!-- Header -->
-<header class="text-center" name="home">
-  <div class="intro-text">
-    <h1 class="wow fadeInDown">Narayanan <strong><span class="color">Namboothiri</span></strong></h1>
-    <p class="wow fadeInDown">Creative Graphic Designer</p>
-    <a href="#works-section" class="btn btn-default btn-lg page-scroll wow fadeInUp" data-wow-delay="200ms">My Portfolio</a> <a href="img/TV_Narayan_CV.pdf" target="_blank" class="btn btn-default btn-lg page-scroll wow fadeInUp" data-wow-delay="200ms">Download CV</a></div>
-</header>
+  <header>
+    <div class="nav-bar">
+      <div class="brand">NARAYANAN NAMBOODIRI</div>
+      <div class="nav-links">
+        <a href="#about">About <span class="jp-inline">/ 概要</span></a>
+        <a href="#portfolio">Portfolio <span class="jp-inline">/ 実績</span></a>
+        <a href="#experience">Experience <span class="jp-inline">/ 経歴</span></a>
+        <a href="#contact">Contact <span class="jp-inline">/ 連絡先</span></a>
+        <div class="lang-toggle" role="group" aria-label="Language mode">
+          <button class="lang-btn active" id="btn-en" onclick="setMode('en')">English</button>
+          <button class="lang-btn" id="btn-bi" onclick="setMode('bi')">EN / 日本語</button>
+        </div>
+      </div>
+    </div>
+  </header>
 
-<!-- Services Section -->
-<div id="about-section">
-  <div class="container">
-    <div class="section-title text-center wow fadeInDown">
-      <h2><strong>About</strong> me</h2>
-      <hr>
-      <div class="clearfix"></div>
-      <p><img src="img/TVN.png" width="150" height="149"><br><br>
-
-        <strong style="font-size: 18px;">I craft brand identities, visual systems and digital experiences that connect</strong><br><br>I am an experienced creative professional with a strong background in Graphic Design and Art Direction. My expertise includes working with diverse individuals in web and print media environments, to define project requirements and translate them into results that meet or exceed goals. 
-My proven ability to adapt and apply expertise gained from previous experiences, ensure the success of all projects I’ve been involved with. Qualified by more than 15 years of practical work experience through employment including developing advertising concepts, design and production, corporate communications, website design, email campaigns, outdoor advertising and branding initiatives for 
-a varied client portfolio choosing the appropriate media and style to meet the client’s objectives.<br>
-<br>
-      </p>
-      <h4>My Skills</h4>
-      <p>Ability to maintain creativity and originality from conception through traffic and production. Extensive experience in concepts, direction, design, management, teamwork, colour, typographic style and a professional approach to time, costs and deadlines.<br>
-        <br>
-      </p>
-      <h4>Area of Experience</h4>
-      <p>Highly proficient in Adobe Creative Cloud products such as: Photoshop, Illustrator, Indesign, Acrobat & Premier Pro, and MS Office tools. Conversant in digital pre-press, large format and printing techniques. Proficient with Apple Macintosh and Windows PC operating systems and hardware.<br>
-        <br>
-      </p>
-      <div class="row">
-        <div class="col-lg-6 col-sm-6 col-xs-12">
-          <ul style="text-align:left">
-            <li>User Interface Design</li>
-            <li>Website Design </li>
-            <li>Email Design</li>
-            <li>Infographics</li>
-            <li>Social Media</li>
-          </ul>
-        </div>
-        <div class="col-lg-6 col-sm-6 col-xs-12">
-          <ul style="text-align:left">
-            <li>Brand Development </li>
-            <li>Art Direction</li>
-            <li>Print Design</li>
-            <li>Corporate Presentation</li>
-            <li>Marketing Collateral</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Portfolio Section -->
-<div id="works-section" class="text-center">
-  <div class="container"> <!-- Container -->
-    <div class="section-title wow fadeInDown">
-      <h2>My <strong>Portfolio</strong></h2>
-      <hr>
-      <div class="clearfix"></div>
-      <p>I use all my knowledge and experience to offer who appeal to me simple creative and attractive solutions which add value to the business. This site showcases some of my works I have done in the last 15+ years. I have a varied experience in graphic, web and have had the privilege to work for great companies and clients</p>
-    </div>
-    <div class="categories">
-      <ul class="cat">
-        <li>
-          <ol class="type">
-            <li><a href="#" data-filter="*" class="active">All</a></li>
-            <li><a href="#" data-filter=".web">Web / Online</a></li>
-            <li><a href="#" data-filter=".app">Print Design</a></li>
-            <li><a href="#" data-filter=".branding">Branding</a></li>
-          </ol>
-        </li>
-      </ul>
-      <div class="clearfix"></div>
-    </div>
-    <div class="row">
-      <div class="portfolio-items">
-        <div class="col-sm-6 col-md-3 col-lg-3 web">
-          <div class="portfolio-item wow fadeInUp" data-wow-delay="200ms">
-            <div class="hover-bg"> <a href="#portfolioModal1" class="portfolio-link" data-toggle="modal">
-              <div class="hover-text">
-                <h4>Try-Buy Recruitment</h4>
-                Web Design
-                <div class="clearfix"></div>
-                <i class="fa fa-plus"></i> </div>
-              <img src="img/portfolio/01.jpg" class="img-responsive" alt="Project Title"> </a> </div>
-          </div>
-        </div>
-        <div class="col-sm-6 col-md-3 col-lg-3 app">
-          <div class="portfolio-item wow fadeInUp" data-wow-delay="400ms">
-            <div class="hover-bg"> <a href="#portfolioModal2" class="portfolio-link" data-toggle="modal">
-              <div class="hover-text">
-                <h4>Brochure Design</h4>
-                Fintellix, Kelly, Vegan...
-                <div class="clearfix"></div>
-                <i class="fa fa-plus"></i> </div>
-              <img src="img/portfolio/02.jpg" class="img-responsive" alt="Project Title"> </a> </div>
-          </div>
-        </div>
-        <div class="col-sm-6 col-md-3 col-lg-3 web">
-          <div class="portfolio-item wow fadeInUp" data-wow-delay="600ms">
-            <div class="hover-bg"> <a href="#portfolioModal3" class="portfolio-link" data-toggle="modal">
-              <div class="hover-text">
-                <h4>People Buzz</h4>
-               Email Design
-                <div class="clearfix"></div>
-                <i class="fa fa-plus"></i> </div>
-              <img src="img/portfolio/03.jpg" class="img-responsive" alt="Project Title"> </a> </div>
-          </div>
-        </div>
-        <div class="col-sm-6 col-md-3 col-lg-3 web">
-          <div class="portfolio-item wow fadeInUp" data-wow-delay="800ms">
-            <div class="hover-bg"> <a href="#portfolioModal4" class="portfolio-link" data-toggle="modal">
-              <div class="hover-text">
-                <h4>Fintellix Insights</h4>
-                Email Design
-                <div class="clearfix"></div>
-                <i class="fa fa-plus"></i> </div>
-              <img src="img/portfolio/04.jpg" class="img-responsive" alt="Project Title"> </a> </div>
-          </div>
-        </div>
-        <div class="col-sm-6 col-md-3 col-lg-3 app">
-          <div class="portfolio-item wow fadeInUp" data-wow-delay="1000ms">
-            <div class="hover-bg"> <a href="#portfolioModal5" class="portfolio-link" data-toggle="modal">
-              <div class="hover-text">
-                <h4>Corporate Advertisement</h4>
-                Print Design
-                <div class="clearfix"></div>
-                <i class="fa fa-plus"></i> </div>
-              <img src="img/portfolio/05.jpg" class="img-responsive" alt="Project Title"> </a> </div>
-          </div>
-        </div>
-        <div class="col-sm-6 col-md-3 col-lg-3 branding">
-          <div class="portfolio-item wow fadeInUp" data-wow-delay="1200ms">
-            <div class="hover-bg"> <a href="#portfolioModal6" class="portfolio-link" data-toggle="modal">
-              <div class="hover-text">
-                <h4>Corporate Identity</h4>
-                Branding
-                <div class="clearfix"></div>
-                <i class="fa fa-plus"></i> </div>
-              <img src="img/portfolio/06.jpg" class="img-responsive" alt="Project Title"> </a> </div>
-          </div>
-        </div>
-        <div class="col-sm-6 col-md-3 col-lg-3 branding app">
-          <div class="portfolio-item wow fadeInUp" data-wow-delay="1400ms">
-            <div class="hover-bg"> <a href="#portfolioModal7" class="portfolio-link" data-toggle="modal">
-              <div class="hover-text">
-                <h4>Magazine</h4>
-                Print Design, Branding
-                <div class="clearfix"></div>
-                <i class="fa fa-plus"></i> </div>
-              <img src="img/portfolio/07.jpg" class="img-responsive" alt="Project Title"> </a> </div>
-          </div>
-        </div>
-        <div class="col-sm-6 col-md-3 col-lg-3 web">
-          <div class="portfolio-item wow fadeInUp" data-wow-delay="1600ms">
-            <div class="hover-bg"> <a href="#portfolioModal8" class="portfolio-link" data-toggle="modal">
-              <div class="hover-text">
-                <h4>Application UIs</h4>
-                App Design
-                <div class="clearfix"></div>
-                <i class="fa fa-plus"></i> </div>
-              <img src="img/portfolio/08.jpg" class="img-responsive" alt="Project Title"> </a> </div>
-          </div>
-        </div>
-        
-        <div class="col-sm-6 col-md-3 col-lg-3 app">
-          <div class="portfolio-item wow fadeInUp" data-wow-delay="1800ms">
-            <div class="hover-bg"> <a href="#portfolioModal9" class="portfolio-link" data-toggle="modal">
-              <div class="hover-text">
-                <h4>Mitsubishi Print Ad</h4>
-                Print Design
-                <div class="clearfix"></div>
-                <i class="fa fa-plus"></i> </div>
-              <img src="img/portfolio/09.jpg" class="img-responsive" alt="Project Title"> </a> </div>
-          </div>
-        </div>
-        
-        
-        <div class="col-sm-6 col-md-3 col-lg-3 web">
-          <div class="portfolio-item wow fadeInUp" data-wow-delay="2000ms">
-            <div class="hover-bg"> <a href="#portfolioModal10" class="portfolio-link" data-toggle="modal">
-              <div class="hover-text">
-                <h4>Allied Bytes</h4>
-                Email Design
-                <div class="clearfix"></div>
-                <i class="fa fa-plus"></i> </div>
-              <img src="img/portfolio/10.jpg" class="img-responsive" alt="Project Title"> </a> </div>
-          </div>
-        </div>
-        
-        
-         <div class="col-sm-6 col-md-3 col-lg-3 web">
-          <div class="portfolio-item wow fadeInUp" data-wow-delay="2200ms">
-            <div class="hover-bg"> <a href="#portfolioModal11" class="portfolio-link" data-toggle="modal">
-              <div class="hover-text">
-                <h4>Promore Website Redesign</h4>
-                Web Design
-                <div class="clearfix"></div>
-                <i class="fa fa-plus"></i> </div>
-              <img src="img/portfolio/11.jpg" class="img-responsive" alt="Project Title"> </a> </div>
-          </div>
-        </div>
-        
-        
-         <div class="col-sm-6 col-md-3 col-lg-3 app">
-          <div class="portfolio-item wow fadeInUp" data-wow-delay="2400ms">
-            <div class="hover-bg"> <a href="#portfolioModal12" class="portfolio-link" data-toggle="modal">
-              <div class="hover-text">
-                <h4>Standees</h4>
-                Print Design
-                <div class="clearfix"></div>
-                <i class="fa fa-plus"></i> </div>
-              <img src="img/portfolio/12.jpg" class="img-responsive" alt="Project Title"> </a> </div>
-          </div>
-        </div>
-        
-        
-      </div>
-    </div>
-  </div>
-</div>
-<!-- About Section -->
-<div id="services-section" class="text-center">
-  <div class="container">
-    <div class="section-title wow fadeInDown">
-      <h2>My <strong>Expertise</strong></h2>
-      <hr>
-      <div class="clearfix"></div>
-      <p>Fullfilling the project requirements completely; Accuracy 
-of work; Ability to understand requirement; Keeping 
-budget in mind; Critical thinking; Being a self-starter; Willingness to learn; Self-confidence; Teamwork; Professionalism; Attention to detail; Motivation; Flexibility.</p>
-    </div>
-    <div class="space"></div>
-    <div class="row">
-      <div class="col-md-3 col-sm-6 service wow fadeInUp" data-wow-delay="200ms"> <i class="fa fa-desktop"></i>
-        <h4><strong>Web design</strong></h4>
-        <p>Interface Design; Website Design; User Experience and Design;  </p>
-      </div>
-      <div class="col-md-3 col-sm-6 service wow fadeInUp" data-wow-delay="400ms"> <i class="fa fa-gears"></i>
-        <h4><strong>Print Design</strong></h4>
-        <p>Corporate Identity; Print Advertisement; Billboard; Marketing Collateral; POPs</p>
-      </div>
-      <div class="col-md-3 col-sm-6 service wow fadeInUp" data-wow-delay="600ms"> <i class="fa fa-bullhorn"></i>
-        <h4><strong>Marketing</strong></h4>
-        <p>Email Campaigns; Sales Presentations; Event Collateral; Digital Marketing</p>
-      </div>
-      <div class="col-md-3 col-sm-6 service wow fadeInUp" data-wow-delay="800ms"> <i class="fa fa-rocket"></i>
-        <h4><strong>Branding</strong></h4>
-        <p>Logo Design; Brand Development; Brand Creation; Corporate Branding Style Guides</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-<!-- Team Section -->
-<div id="team-section" class="text-center">
-  <div class="container">
-    <div class="section-title wow fadeInDown">
-      <h2>My <strong>Experience</strong></h2>
-      <hr>
-      <div class="clearfix"></div>      
-      <p>More than ten years of practical work experience through employment including developing advertising concepts, design and production, website development, ui / ux, outdoor advertising and branding initiatives for a varied client portfolio.</p>
-    </div>
-    <div id="row">
-      <div class="col-md-3 col-sm-6 team wow fadeInUp" data-wow-delay="200ms">
-        <div class="thumbnail"> <img src="img/team/00.jpg" alt="..." class="img-circle team-img">
-          <div class="caption">
-            <h3>Tech Mahindra<br>
-              Bangalore, India
-            </h3>
-            <p>Manager - Graphic Design</p>
-              <h6>Period: July 2016 - Present - Managing & executing design tasks from concept to 
-completion. Overseeing a variety of design projects. Ensuring quality & consistency throughout. </h6>      
-          </div>
-        </div>
-      </div>
-      
-      <div class="col-md-3 col-sm-6 team wow fadeInUp" data-wow-delay="200ms">
-        <div class="thumbnail"> <img src="img/team/01.jpg" alt="..." class="img-circle team-img">
-          <div class="caption">
-            <h3>Fintellix Solutions<br>
-              Bangalore, India
-            </h3>
-            <p>Manager - Graphics</p>
-              <h6>Period: September 2011 - February 2016 - Playing a major role in developing concepts, initiate creative ideas and make sure those ideas fulfill to the client’s satisfaction.</h6>      
-          </div>
-        </div>
-      </div>
-      
-      <div class="col-md-3 col-sm-6 team wow fadeInUp" data-wow-delay="400ms">
-        <div class="thumbnail"> <img src="img/team/02.jpg" alt="..." class="img-circle team-img">
-          <div class="caption">
-            <h3>Allied Worldwide<br>
-              Bangalore, India
-            </h3>
-            <p>Sr. Visualiser</p>
-                 <h6>Period: April 2007 - September 2011 - Developing creative ideas, designs for web interfaces, emails, presentations, marketing collateral, and brand developments.</h6>      
-          </div>
-        </div>
-      </div>
-      <div class="col-md-3 col-sm-6 team wow fadeInUp" data-wow-delay="600ms">
-        <div class="thumbnail"> <img src="img/team/03.jpg" alt="..." class="img-circle team-img">
-          <div class="caption">
-            <h3>Al Zahra Printing Press<br>
-              Muscat, Oman
-            </h3>
-            <p>Sr. Graphic Designer</p>
-                 <h6>Period: August 1999 - January 2004 - Concept & designs for print collateral, advertisements, magazines and digital pre-press and production.</h6>       
-          </div>
-        </div>
-      </div>
-      <div class="col-md-3 col-sm-6 team wow fadeInUp" data-wow-delay="800ms">
-        <div class="thumbnail"> <img src="img/team/04.jpg" alt="..." class="img-circle team-img">
-          <div class="caption">
-            <h3>Everest Dentsu Advertising<br>
-              Bangalore, India
-            </h3>
-            <p>Graphic Designer</p>
-                      <h6>Period: January 1995 - August 1999 - Concept & designs for print ads, collateral, branding, dm, billboards, POPs  and digital pre-press.</h6>  
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<!-- Testimonials Section -->
-<div id="testimonials-section" class="text-center">
-  <div class="container">
-    <div class="section-title wow fadeInDown">
-      <h2>What my <strong>Sr. Collegues</strong> say</h2>
-      <hr>
-    </div>
-    <div class="row">
-      <div class="col-md-8 col-md-offset-2">
-        <div id="testimonial" class="owl-carousel owl-theme wow fadeInUp" data-wow-delay="200ms">
-           <div class="item">
-            <p><em>"Known for his quick TAT and pixel-perfect creative outputs, Narayanan developed contemporary graphic visualizations and creative designs for the marketing & communications function and helped build a repository of enterprise-grade digital marketing assets. He demonstrated exceptional proficiency market-facing collateral and design/communication assets. Over the years, his canvas expanded to include UI/UX design support. Narayanan is definitely a key component in any marketing & brand communications team!"</em></p>
-            <p><strong>Naresh Kurup</strong>, VP & Head - Marketing & Communications, Fintellix Solutions</p>
-          </div>
-          <div class="item">
-            <p><em>"Narayan is a sincere, and talented senior art director. He is capable of creating strong concepts independently. He is a team player who can discuss and ideate to come up wth viable solutions."</em></p>
-            <p><strong>Jayshree Nair-Misra</strong>, Senior Manager - Projects, Allied Worldwide</p>
-          </div>
-          <div class="item">
-            <p><em>"Narayan is among those rare creative individuals who are not too over the top. He is extremely diligent and dedicated to his work and believes in staying on top of trends in the design space. He has a pleasant personality and gets along well and a wry sense of humor as well!!"</em> </p>
-            <p><strong>Rahul Baliga</strong>, VP - Operations, KVP Business Solutions</p>
-          </div>
-          <div class="item">
-            <p><em>"Narayan is a team player. He pays attention to all the little details, ensuring that his designs carry great visual impact. His skills in leading design software are great and enable him to produce good results."</em></p>
-            <p><strong>Nithya Abraham</strong>, Experienced Marketing Professional, Allied Worldwide</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Contact Section -->
-<div id="contact-section" class="text-center">
-  <div class="container">
-    <div class="section-title wow fadeInDown">
-      <h2><strong>Contact</strong> me</h2>
-      <hr>
-      <p>Want to make me an offer I can't refuse or just to say hello? I'm available for hire; for more information 
-about me and my works please drop an email. </p>
-    </div>
-    <div class="col-md-8 col-md-offset-2 wow fadeInUp" data-wow-delay="200ms">
-      <div class="col-md-4"> <i class="fa fa-map-marker fa-2x"></i>
-        <p>Bangalore, India.</p>
-      </div>
-      <div class="col-md-4"> <i class="fa fa-envelope-o fa-2x"></i>
-        <p>name@gmail.com</p>
-      </div>
-      <div class="col-md-4"> <i class="fa fa-phone fa-2x"></i>
-        <p> +91-0000-000000</p>
-      </div>
-      <div class="clearfix"></div>
-    </div>
-    
-  </div>
-</div>
-<div id="footer">
-  <div class="container">
-      <p>Copyright © tvnarayanan.github.io/Portfolio</p>
-  </div>
-</div>
-
-<!-- Portfolio Modals --> 
-<!-- Use the modals below to showcase details about your portfolio projects! --> 
-
-<!-- Portfolio Modal 1 -->
-<div class="portfolio-modal modal fade" id="portfolioModal1" tabindex="-1" role="dialog" aria-hidden="true">
-  <div class="modal-content">
-    <div class="close-modal" data-dismiss="modal">
-      <div class="lr">
-        <div class="rl"> </div>
-      </div>
-    </div>
+  <div class="hero">
     <div class="container">
-      <div class="row">
-        <div class="col-lg-8 col-lg-offset-2">
-          <div class="modal-body"> 
-            <!-- Project Details Go Here -->
-            <h2>Tri-Buy Recruitment</h2>
-            <p class="item-intro">UK based recruitment buiness
-            <img class="img-responsive img-centered" src="img/portfolio/01-preview.jpg" alt="">
-            <p>Try-Buy recruitment's vision is to deliver better value to clients through a more robust recruitment process. </p>
-            <ul class="list-inline">
-              <li><strong>Client</strong>Try-Buy Recruitment</li>
-              <li><strong>Category</strong>: Web Design</li>
-            </ul>
-            <button type="button" class="btn btn-primary" data-dismiss="modal"><i class="fa fa-times"></i> Close Project</button>
-          </div>
-        </div>
+      <div class="hero-kicker">
+        Senior Graphic &amp; Visual Designer &bull; 20+ Years Experience
+        <span class="jp-inline"> | シニア・グラフィック＆ビジュアルデザイナー（経験20年以上）</span>
+      </div>
+      <h1>
+        Design with <span class="accent">clarity &amp; character.</span>
+        <span class="jp" style="font-size:1.35rem; font-weight:600; border:none; padding-top:6px;">明快さと個性を大切にしたデザイン</span>
+      </h1>
+      <div class="hero-sub">
+        Creative Design Manager specializing in brand identity, enterprise campaigns, executive presentations, UI/web design, and print production across Bengaluru and global markets.
+        <span class="jp">ブランディング、企業キャンペーン、エグゼクティブ向けプレゼン資料、Web・UIデザイン、印刷制作まで、20年以上の実務経験を持つデザインマネージャーです。</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#portfolio" class="btn btn-primary">Explore Selected Work <span class="jp-inline">/ 作品を見る</span></a>
+        <a href="#contact" class="btn btn-outline">Send a Message <span class="jp-inline">/ お問い合わせ</span></a>
       </div>
     </div>
   </div>
-</div>
-<!-- Portfolio Modal 2 -->
-<div class="portfolio-modal modal fade" id="portfolioModal2" tabindex="-1" role="dialog" aria-hidden="true">
-  <div class="modal-content">
-    <div class="close-modal" data-dismiss="modal">
-      <div class="lr">
-        <div class="rl"> </div>
-      </div>
-    </div>
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-8 col-lg-offset-2">
-          <div class="modal-body"> 
-            <!-- Project Details Go Here -->
-            <h2>Brochure Designs</h2>
-            <p class="item-intro">Corporate business brochure designs</p>
-            <img class="img-responsive img-centered" src="img/portfolio/02-preview.jpg" alt="">
-            <p>Cocept, design and execution</p>
-            <ul class="list-inline">
-              <li><strong>Clients</strong>: Fintellix, Vegan, Kelly OCG, IBS</li>
-              <li><strong>Category</strong>: Brochure Design</li>
-            </ul>
-            <button type="button" class="btn btn-primary" data-dismiss="modal"><i class="fa fa-times"></i> Close Project</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<!-- Portfolio Modal 3 -->
-<div class="portfolio-modal modal fade" id="portfolioModal3" tabindex="-1" role="dialog" aria-hidden="true">
-  <div class="modal-content">
-    <div class="close-modal" data-dismiss="modal">
-      <div class="lr">
-        <div class="rl"> </div>
-      </div>
-    </div>
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-8 col-lg-offset-2">
-          <div class="modal-body"> 
-            <!-- Project Details Go Here -->
-            <h2>People Buzz</h2>
-            <p class="item-intro">Internal Newsletter
-            <img class="img-responsive img-centered" src="img/portfolio/03-preview.jpg" alt="">
-            <p>Concept, design and execution</p>
-            <ul class="list-inline">
-              <li><strong>Client</strong>: Fintellix Solutions</li>
-              <li><strong>Category</strong>: Email Design</li>
-            </ul>
-            <button type="button" class="btn btn-primary" data-dismiss="modal"><i class="fa fa-times"></i> Close Project</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<!-- Portfolio Modal 4 -->
-<div class="portfolio-modal modal fade" id="portfolioModal4" tabindex="-1" role="dialog" aria-hidden="true">
-  <div class="modal-content">
-    <div class="close-modal" data-dismiss="modal">
-      <div class="lr">
-        <div class="rl"> </div>
-      </div>
-    </div>
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-8 col-lg-offset-2">
-          <div class="modal-body"> 
-            <!-- Project Details Go Here -->
-            <h2>Fintellix Insights</h2>
-            <p class="item-intro">Quarterly Newsletter 
-            <img class="img-responsive img-centered" src="img/portfolio/04-preview.jpg" alt="">
-            <p>Concept, design and execution</p>
-            <ul class="list-inline">
-              <li><strong>Client</strong>: Fintellix Solutions</li>
-              <li><strong>Category</strong>: Email Design</li>
-            </ul>
-            <button type="button" class="btn btn-primary" data-dismiss="modal"><i class="fa fa-times"></i> Close Project</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<!-- Portfolio Modal 5 -->
-<div class="portfolio-modal modal fade" id="portfolioModal5" tabindex="-1" role="dialog" aria-hidden="true">
-  <div class="modal-content">
-    <div class="close-modal" data-dismiss="modal">
-      <div class="lr">
-        <div class="rl"> </div>
-      </div>
-    </div>
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-8 col-lg-offset-2">
-          <div class="modal-body"> 
-            <!-- Project Details Go Here -->
-            <h2>Corporate Advertisement</h2>
-            <p class="item-intro">Print Ad</p>
-            <img class="img-responsive img-centered" src="img/portfolio/05-preview.jpg" alt="">
-            <p>Concept, design and layout execution of the ad.</p>
-            <ul class="list-inline">
-              <li><strong>Client</strong>: IBS</li>
-              <li><strong>Category</strong>: Print Design</li>
-            </ul>
-            <button type="button" class="btn btn-primary" data-dismiss="modal"><i class="fa fa-times"></i> Close Project</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<!-- Portfolio Modal 6 -->
-<div class="portfolio-modal modal fade" id="portfolioModal6" tabindex="-1" role="dialog" aria-hidden="true">
-  <div class="modal-content">
-    <div class="close-modal" data-dismiss="modal">
-      <div class="lr">
-        <div class="rl"> </div>
-      </div>
-    </div>
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-8 col-lg-offset-2">
-          <div class="modal-body"> 
-            <!-- Project Details Go Here -->
-            <h2>Corporate Identity</h2>
-            <p class="item-intro">Logo Designs and branding</p>
-            <img class="img-responsive img-centered" src="img/portfolio/06-preview.jpg" alt="">
-            <p>Conceptual design and brand development</p>
-            <ul class="list-inline">
-              <li><strong>Client</strong>: Various</li>
-              <li><strong>Category</strong>: Branding</li>
-            </ul>
-            <button type="button" class="btn btn-primary" data-dismiss="modal"><i class="fa fa-times"></i> Close Project</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<!-- Portfolio Modal 7 -->
-<div class="portfolio-modal modal fade" id="portfolioModal7" tabindex="-1" role="dialog" aria-hidden="true">
-  <div class="modal-content">
-    <div class="close-modal" data-dismiss="modal">
-      <div class="lr">
-        <div class="rl"> </div>
-      </div>
-    </div>
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-8 col-lg-offset-2">
-          <div class="modal-body"> 
-            <!-- Project Details Go Here -->
-            <h2>Magazine</h2>
-            <p class="item-intro">Vayana - A Malayalam fortnightly magazine</p>
-            <img class="img-responsive img-centered" src="img/portfolio/07-preview.jpg" alt="">
-            <p>Concept, design and layout execution</p>
-            <ul class="list-inline">
-              <li><strong>Client</strong>: Leader Media Corporation</li>
-              <li><strong>Category</strong>: Print Design, Branding</li>
-            </ul>
-            <button type="button" class="btn btn-primary" data-dismiss="modal"><i class="fa fa-times"></i> Close Project</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<!-- Portfolio Modal 8 -->
-<div class="portfolio-modal modal fade" id="portfolioModal8" tabindex="-1" role="dialog" aria-hidden="true">
-  <div class="modal-content">
-    <div class="close-modal" data-dismiss="modal">
-      <div class="lr">
-        <div class="rl"> </div>
-      </div>
-    </div>
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-8 col-lg-offset-2">
-          <div class="modal-body"> 
-            <!-- Project Details Go Here -->
-            <h2>Application UIs</h2>
-            <p class="item-intro">Interface UI for Mortgage Originating System</p>
-            <img class="img-responsive img-centered" src="img/portfolio/08-preview.jpg" alt="">
-            <p>Interface UI Design, Mockup Layout</p>
-            <ul class="list-inline">
-              <li><strong>Client</strong>: iCreate Software</li>
-              <li><strong>Category</strong>: App Design</li>
-            </ul>
-            <button type="button" class="btn btn-primary" data-dismiss="modal"><i class="fa fa-times"></i> Close Project</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
 
-<!-- Portfolio Modal 9 -->
-<div class="portfolio-modal modal fade" id="portfolioModal9" tabindex="-1" role="dialog" aria-hidden="true">
-  <div class="modal-content">
-    <div class="close-modal" data-dismiss="modal">
-      <div class="lr">
-        <div class="rl"> </div>
+  <section id="about">
+    <div class="container">
+      <div class="sec-tag">01 / Profile &amp; Capabilities <span class="jp-inline">/ プロフィール・専門領域</span></div>
+      <h2>Creative leadership grounded in craft. <span class="jp-inline">/ 確かな技術に裏打ちされたクリエイティブ統括</span></h2>
+      <div class="sec-lead">
+        Over two decades translating complex business and technology stories into cohesive visual systems for global enterprises, agencies, and commercial brands.
+        <span class="jp">20年以上にわたり、グローバル企業や広告代理店において、複雑なビジネスやテクノロジーの情報を明快で一貫性のあるビジュアルシステムへと落とし込んできました。</span>
+      </div>
+      <div class="about-grid">
+        <div class="card">
+          <h3>Brand &amp; Visual Identity <span class="jp-inline">/ ブランド＆アイデンティティ</span></h3>
+          <p>
+            Logo systems, brand governance, visual guidelines, and launch identities including Reforge, TechM Orion, AppGinieZ, and iProfit.
+            <span class="jp">ロゴ開発、ブランドガイドライン策定、ビジュアルシステム構築（Reforge、TechM Orion、AppGinieZ、iProfitなどの立ち上げ実績）。</span>
+          </p>
+        </div>
+        <div class="card">
+          <h3>Enterprise &amp; Social Campaigns <span class="jp-inline">/ 企業・SNSキャンペーン</span></h3>
+          <p>
+            Global event branding, co-branded partner assets (Intel, IBM watsonx), social creatives, and digital ad campaigns.
+            <span class="jp">グローバルイベントのブランディング、IntelやIBM watsonxとの共同プロモーション素材、SNSおよびデジタル広告制作。</span>
+          </p>
+        </div>
+        <div class="card">
+          <h3>Executive Presentations <span class="jp-inline">/ プレゼン資料デザイン</span></h3>
+          <p>
+            C-suite keynote decks, Vision FY27 roadmaps, sales pitch storytelling, and data-driven infographics.
+            <span class="jp">経営層向けキーノート資料、事業戦略ロードマップ（Vision FY27）、営業提案書、インフォグラフィックによる情報設計。</span>
+          </p>
+        </div>
+        <div class="card">
+          <h3>UI / Web &amp; Print Production <span class="jp-inline">/ Web・印刷制作全般</span></h3>
+          <p>
+            Responsive web layouts, email newsletters, brochures, packaging, and press-ready production using Adobe CC, Figma &amp; Premiere Pro.
+            <span class="jp">レスポンシブWebデザイン、HTMLメール、パンフレット、パッケージ、入稿データ制作（Adobe CC、Figma、Premiere Pro対応）。</span>
+          </p>
+        </div>
       </div>
     </div>
+  </section>
+
+  <section id="portfolio">
     <div class="container">
-      <div class="row">
-        <div class="col-lg-8 col-lg-offset-2">
-          <div class="modal-body"> 
-            <!-- Project Details Go Here -->
-            <h2>Mitsubishi Print Ad</h2>
-            <p class="item-intro">Print Ad</p>
-            <img class="img-responsive img-centered" src="img/portfolio/09-preview.jpg" alt="">
-            <p>Concept, design and layout execution of the ad.</p>
-            <ul class="list-inline">
-              <li><strong>Client</strong>: Zubair Automotive LLC</li>
-              <li><strong>Category</strong>: Print Design</li>
-            </ul>
-            <button type="button" class="btn btn-primary" data-dismiss="modal"><i class="fa fa-times"></i> Close Project</button>
+      <div class="sec-tag">02 / Selected Work <span class="jp-inline">/ 制作実績</span></div>
+      <h2>Featured projects &amp; visual library. <span class="jp-inline">/ 厳選プロジェクト一覧</span></h2>
+      <div class="sec-lead">
+        Filter across brand identity, enterprise partner campaigns, executive presentations, web/UI, and commercial print deliverables.
+        <span class="jp">ブランディング、共同テクノロジー施策、経営層プレゼン資料、Web・UI、印刷広告などのカテゴリー別に実績をご覧いただけます。</span>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterWork('all', this)">All Work (13) <span class="jp-inline">/ すべて</span></button>
+        <button class="filter-btn" onclick="filterWork('branding', this)">Branding &amp; Identity <span class="jp-inline">/ ブランド</span></button>
+        <button class="filter-btn" onclick="filterWork('enterprise', this)">Enterprise &amp; Decks <span class="jp-inline">/ 企業・資料</span></button>
+        <button class="filter-btn" onclick="filterWork('web', this)">Web &amp; Digital <span class="jp-inline">/ Web・デジタル</span></button>
+        <button class="filter-btn" onclick="filterWork('print', this)">Print &amp; Brochures <span class="jp-inline">/ 印刷・広告</span></button>
+      </div>
+
+      <div class="portfolio-grid">
+        <!-- New PDF Image Slots 13.jpg - 17.jpg -->
+        <div class="work-card" data-cat="branding">
+          <img class="work-thumb" src="img/portfolio/13.jpg" alt="Reforge and TechM Brand Identities" />
+          <div class="work-body">
+            <div class="work-cat">Brand Identity <span class="jp-inline">/ ブランド開発</span></div>
+            <h3>Reforge &amp; TechM Brand Identities (2024&ndash;2026) <span class="jp-inline">/ 新規ブランド立ち上げ</span></h3>
+            <p>
+              End-to-end brand identity creation, logo systems, and collateral for Reforge (2026), TechM AppGinieZ (2025), and TechM Orion (2024).
+              <span class="jp">Reforge（2026）、TechM AppGinieZ（2025）、TechM Orion（2024）のロゴ開発、ビジュアルシステム設計およびブランドツール制作。</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="work-card" data-cat="web">
+          <img class="work-thumb" src="img/portfolio/14.jpg" alt="Global Summit and Social Media Campaigns" />
+          <div class="work-body">
+            <div class="work-cat">Digital &amp; Event Campaigns <span class="jp-inline">/ イベント・SNS施策</span></div>
+            <h3>Global Summit &amp; Social Media Campaigns <span class="jp-inline">/ 国際会議・SNSキャンペーン</span></h3>
+            <p>
+              Omnichannel campaign creatives for ACG Mid-Year Conference 2026, Oracle Health &amp; Life Sciences Summit, and #TogetherWeRise AI series.
+              <span class="jp">ACG Mid-Year Conference 2026、Oracle Health Summit、Agentic AIシリーズなどの国際イベント・SNS向けキービジュアル制作。</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="work-card" data-cat="enterprise">
+          <img class="work-thumb" src="img/portfolio/15.jpg" alt="Corporate Presentations and Vision FY27" />
+          <div class="work-body">
+            <div class="work-cat">Presentation Design <span class="jp-inline">/ プレゼン資料設計</span></div>
+            <h3>Corporate Presentations &amp; Vision FY&rsquo;27 <span class="jp-inline">/ 経営戦略・企業概要プレゼン</span></h3>
+            <p>
+              Art direction and slide architecture for corporate overviews, Vision FY&rsquo;27 strategic roadmaps, ESG metrics, and client case studies.
+              <span class="jp">企業概要、Vision FY27戦略ロードマップ、ESG指標、顧客導入事例などの経営層向けプレゼンテーション資料およびマスターテンプレート設計。</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="work-card" data-cat="enterprise">
+          <img class="work-thumb" src="img/portfolio/16.jpg" alt="IBM watsonx and Intel Partner Case Studies" />
+          <div class="work-body">
+            <div class="work-cat">Enterprise Partner Campaigns <span class="jp-inline">/ 共同プロモーション</span></div>
+            <h3>IBM watsonx &amp; Intel Co-Branded Case Studies <span class="jp-inline">/ IBM・Intel共同事例</span></h3>
+            <p>
+              Co-branded digital case studies highlighting IBM watsonx enterprise AI intelligence, Cloud BlazeTech benchmarks, and $1.5M Azure savings.
+              <span class="jp">IBM watsonxによるエンタープライズAI活用およびIntel共同クラウド・Azureモダナイゼーション事例を紹介するデジタルビジュアル制作。</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="work-card" data-cat="print">
+          <img class="work-thumb" src="img/portfolio/17.jpg" alt="Multi-Channel Brochures and Print Library" />
+          <div class="work-body">
+            <div class="work-cat">Omnichannel Library <span class="jp-inline">/ 総合制作ライブラリ</span></div>
+            <h3>Multi-Channel Brochures, Newsletters &amp; Ads <span class="jp-inline">/ パンフレット・広告・Web展開</span></h3>
+            <p>
+              Curated cross-media deliverables spanning corporate tri-fold brochures, responsive email templates, print ads, and web portals.
+              <span class="jp">企業パンフレット、レスポンシブHTMLニュースレター、新聞・雑誌広告、Webサイトまで一貫したブランド表現で制作した総合実績。</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Existing GitHub Portfolio Images 01.jpg - 12.jpg -->
+        <div class="work-card" data-cat="branding">
+          <img class="work-thumb" src="img/portfolio/06.jpg" alt="Corporate Identity & Brand Systems" />
+          <div class="work-body">
+            <div class="work-cat">Branding &amp; Identity <span class="jp-inline">/ ブランド構築</span></div>
+            <h3>Multi-Industry Brand &amp; Logo Portfolio <span class="jp-inline">/ 企業・製品ロゴデザイン集</span></h3>
+            <p>
+              Comprehensive brand marks and visual identity systems created for iProfit, CONECT, Magna Porta, Skincare, and FOUND once.
+              <span class="jp">iProfit、CONECT、Magna Porta、Skincare、FOUND onceなど、多様な業界のブランドマークおよびアイデンティティ設計。</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="work-card" data-cat="web">
+          <img class="work-thumb" src="img/portfolio/01.jpg" alt="Tri-Buy Recruitment Web Design" />
+          <div class="work-body">
+            <div class="work-cat">Web &amp; UI Design <span class="jp-inline">/ Webデザイン</span></div>
+            <h3>Tri-Buy Recruitment Platform <span class="jp-inline">/ 採用プラットフォームWebサイト</span></h3>
+            <p>
+              Responsive web interface and user experience design for a UK-based recruitment business.
+              <span class="jp">英国の人材採用サービス企業向けに、視認性と使いやすさを重視したWebインターフェースを構築。</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="work-card" data-cat="web">
+          <img class="work-thumb" src="img/portfolio/11.jpg" alt="Promore Website Redesign" />
+          <div class="work-body">
+            <div class="work-cat">Web &amp; Branding <span class="jp-inline">/ Webリニューアル</span></div>
+            <h3>Promore Website Redesign <span class="jp-inline">/ コーポレートサイト刷新</span></h3>
+            <p>
+              Complete visual overhaul, information architecture, and digital brand rollout.
+              <span class="jp">ブランド刷新に伴い、情報設計からビジュアルデザイン、デジタル展開まで一貫して担当。</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="work-card" data-cat="web">
+          <img class="work-thumb" src="img/portfolio/08.jpg" alt="Enterprise Application UI" />
+          <div class="work-body">
+            <div class="work-cat">Application UI <span class="jp-inline">/ アプリUI設計</span></div>
+            <h3>Mortgage Originating System UI <span class="jp-inline">/ 金融業務システム画面UI</span></h3>
+            <p>
+              Clean dashboard interface and workflow screens designed for iCreate Software.
+              <span class="jp">金融業務ソフトウェア向けに、複雑な業務フローを直感的に操作できるダッシュボードUIをデザイン。</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="work-card" data-cat="print">
+          <img class="work-thumb" src="img/portfolio/02.jpg" alt="Corporate Brochures" />
+          <div class="work-body">
+            <div class="work-cat">Print &amp; Brochures <span class="jp-inline">/ パンフレット制作</span></div>
+            <h3>Enterprise &amp; Product Brochures <span class="jp-inline">/ 企業・製品パンフレット</span></h3>
+            <p>
+              Multi-fold brochures and corporate collateral created for Fintellix, Kelly OCG, and IBS.
+              <span class="jp">Fintellix、Kelly OCG、IBSなどのグローバル企業向けに、多面折りパンフレットや営業販促ツールを制作。</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="work-card" data-cat="print">
+          <img class="work-thumb" src="img/portfolio/09.jpg" alt="Mitsubishi Lancer Print Ad" />
+          <div class="work-body">
+            <div class="work-cat">Print Advertising <span class="jp-inline">/ 新聞・雑誌広告</span></div>
+            <h3>Mitsubishi Lancer Campaign <span class="jp-inline">/ 自動車ブランド印刷広告</span></h3>
+            <p>
+              Full-page commercial press advertisement produced for Zubair Automotive LLC in Oman.
+              <span class="jp">オマーンの正規販売代理店向けに制作した、三菱ランサーの全面商業プレス広告デザイン。</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="work-card" data-cat="web">
+          <img class="work-thumb" src="img/portfolio/04.jpg" alt="Fintellix Insights Newsletter" />
+          <div class="work-body">
+            <div class="work-cat">Digital Campaign <span class="jp-inline">/ デジタル施策</span></div>
+            <h3>Fintellix Insights &amp; Allied Bytes <span class="jp-inline">/ 企業ニュースレター</span></h3>
+            <p>
+              Modular HTML email newsletters and quarterly executive communications across desktop and mobile.
+              <span class="jp">PC・スマートフォン双方に最適化されたモジュール式HTMLメールマガジンおよび季刊デジタル広報誌。</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="work-card" data-cat="print">
+          <img class="work-thumb" src="img/portfolio/12.jpg" alt="Event Standees and Exhibition Collateral" />
+          <div class="work-body">
+            <div class="work-cat">Event &amp; Large Format <span class="jp-inline">/ 展示会・大型装飾</span></div>
+            <h3>Global Conference &amp; Event Standees <span class="jp-inline">/ 国際会議・展示会パネル</span></h3>
+            <p>
+              Large-format exhibition displays and co-branded event collateral for international summits.
+              <span class="jp">国際カンファレンスや展示会向けの大型バナースタンドおよび共同ブランド販促物のデザイン・入稿制作。</span>
+            </p>
           </div>
         </div>
       </div>
     </div>
-  </div>
-</div>
+  </section>
 
-<!-- Portfolio Modal 10 -->
-<div class="portfolio-modal modal fade" id="portfolioModal10" tabindex="-1" role="dialog" aria-hidden="true">
-  <div class="modal-content">
-    <div class="close-modal" data-dismiss="modal">
-      <div class="lr">
-        <div class="rl"> </div>
-      </div>
-    </div>
+  <section id="experience">
     <div class="container">
-      <div class="row">
-        <div class="col-lg-8 col-lg-offset-2">
-          <div class="modal-body"> 
-            <!-- Project Details Go Here -->
-            <h2>Allied Bytes</h2>
-            <p class="item-intro">Email Design.
-            <img class="img-responsive img-centered" src="img/portfolio/10-preview.jpg" alt="">
-            <p>Concept, design and layout execution</p>
-            <ul class="list-inline">
-              <li><strong>Client</strong>: Allied Worldwide</li>
-              <li><strong>Category</strong>: Email Design</li>
-            </ul>
-            <button type="button" class="btn btn-primary" data-dismiss="modal"><i class="fa fa-times"></i> Close Project</button>
+      <div class="sec-tag">03 / Career Experience <span class="jp-inline">/ 職務経歴</span></div>
+      <h2>20+ years of design leadership. <span class="jp-inline">/ 20年以上のデザイン統括経験</span></h2>
+      <div class="sec-lead">
+        B.Sc. in Visual Communication (Bharathiar University) &bull; Experienced across India, Oman, and global delivery teams.
+        <span class="jp">バーラティアル大学 ビジュアルコミュニケーション学士号取得。インド・オマーンおよびグローバルチームでの豊富な実務経験。</span>
+      </div>
+      <div class="timeline">
+        <div class="role-row">
+          <div class="role-date">2016 &ndash; Present <span class="jp-inline">/ 現在</span></div>
+          <div>
+            <div class="role-title">Manager &ndash; Graphic Design <span class="jp-inline">/ グラフィックデザイン・マネージャー</span></div>
+            <div class="role-company">Tech Mahindra Ltd. &bull; Bengaluru, India <span class="jp-inline">/ テック・マヒンドラ（インド・バンガロール）</span></div>
+            <div class="role-desc">
+              Lead visual communication, brand governance, executive decks, and co-branded campaigns (Intel, IBM watsonx) from concept to completion.
+              <span class="jp">グローバルマーケティング施策、ブランド管理、経営層向けプレゼン資料、IntelやIBM watsonxとの共同キャンペーン制作を企画から納品まで統括。</span>
+            </div>
+          </div>
+        </div>
+        <div class="role-row">
+          <div class="role-date">2011 &ndash; 2016</div>
+          <div>
+            <div class="role-title">Manager &ndash; Graphics <span class="jp-inline">/ グラフィックス・マネージャー</span></div>
+            <div class="role-company">Fintellix Solutions &bull; Bengaluru, India <span class="jp-inline">/ フィンテリックス・ソリューションズ</span></div>
+            <div class="role-desc">
+              Directed brand identity, infographics, and corporate marketing collateral for enterprise financial analytics products.
+              <span class="jp">金融データ分析製品のブランドアイデンティティ構築、インフォグラフィック制作、企業向けマーケティング資料のディレクションを担当。</span>
+            </div>
+          </div>
+        </div>
+        <div class="role-row">
+          <div class="role-date">2007 &ndash; 2011</div>
+          <div>
+            <div class="role-title">Senior Visualiser <span class="jp-inline">/ シニア・ビジュアライザー</span></div>
+            <div class="role-company">Allied Worldwide &bull; Bengaluru, India <span class="jp-inline">/ アライド・ワールドワイド</span></div>
+            <div class="role-desc">
+              Designed web interfaces, email campaigns, presentations, and brand development initiatives for global clients.
+              <span class="jp">英国およびグローバル顧客向けに、Webインターフェース、メールキャンペーン、プレゼン資料、ブランド開発のデザインを担当。</span>
+            </div>
+          </div>
+        </div>
+        <div class="role-row">
+          <div class="role-date">2004 &ndash; 2007</div>
+          <div>
+            <div class="role-title">Independent Design Consultant <span class="jp-inline">/ フリーランス・シニアデザイナー</span></div>
+            <div class="role-company">Bengaluru, India <span class="jp-inline">/ インド・バンガロール</span></div>
+            <div class="role-desc">
+              Delivered brand identity, print collateral, and publication layouts for corporate and international clients.
+              <span class="jp">国内外の法人・商業クライアント向けに、ブランドアイデンティティ、印刷販促物、出版レイアウト制作を提供。</span>
+            </div>
+          </div>
+        </div>
+        <div class="role-row">
+          <div class="role-date">1999 &ndash; 2004</div>
+          <div>
+            <div class="role-title">Senior Graphic Designer <span class="jp-inline">/ シニア・グラフィックデザイナー</span></div>
+            <div class="role-company">Al Zahra Printing Press LLC &bull; Muscat, Oman <span class="jp-inline">/ アル・ザフラ・プリンティング・プレス（オマーン・マスカット）</span></div>
+            <div class="role-desc">
+              Created print advertisements, magazines, packaging, and end-to-end digital pre-press production.
+              <span class="jp">中東地域のブランド向けに、商業広告、雑誌、パッケージデザインおよびデジタルプリプレス・印刷品質管理を一貫して担当。</span>
+            </div>
+          </div>
+        </div>
+        <div class="role-row">
+          <div class="role-date">1995 &ndash; 1999</div>
+          <div>
+            <div class="role-title">Graphic Designer <span class="jp-inline">/ グラフィックデザイナー</span></div>
+            <div class="role-company">Everest Dentsu Advertising &bull; Bengaluru, India <span class="jp-inline">/ エベレスト電通広告（インド・バンガロール）</span></div>
+            <div class="role-desc">
+              Developed print ads, branding, direct mail, billboards, and retail POP displays within a global agency network.
+              <span class="jp">大手広告代理店ネットワークにて、印刷広告、ブランディング、DM、屋外広告、店頭POP販促物の企画・デザインを担当。</span>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-</div>
+  </section>
 
-
-<!-- Portfolio Modal 11 -->
-<div class="portfolio-modal modal fade" id="portfolioModal11" tabindex="-1" role="dialog" aria-hidden="true">
-  <div class="modal-content">
-    <div class="close-modal" data-dismiss="modal">
-      <div class="lr">
-        <div class="rl"> </div>
+  <footer id="contact">
+    <div class="footer-grid">
+      <div>
+        <h2>Let&rsquo;s create something distinct. <span class="jp-inline">/ お問い合わせ</span></h2>
+        <p>
+          Have a creative leadership role, brand project, or design inquiry? Send a direct message using the form and I will respond promptly.
+          <span class="jp">クリエイティブ統括職やブランドデザインに関するご相談は、こちらのフォームよりお気軽にお問い合わせください。</span>
+        </p>
+        <p style="margin-top:16px;"><strong>Location <span class="jp-inline">/ 所在地</span>:</strong> Bengaluru, Karnataka, India</p>
+        <p><strong>LinkedIn:</strong> <a href="https://in.linkedin.com/in/tvnarayanan" target="_blank" rel="noopener">linkedin.com/in/tvnarayanan</a></p>
       </div>
-    </div>
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-8 col-lg-offset-2">
-          <div class="modal-body"> 
-            <!-- Project Details Go Here -->
-            <h2>Promore Website Redesign</h2>
-            <p class="item-intro">Web Design
-            <img class="img-responsive img-centered" src="img/portfolio/11-preview.jpg" alt="">
-            <p>Concept, design and layout execution</p>
-            <ul class="list-inline">
-              <li><strong>Client</strong>: Promore</li>
-              <li><strong>Category</strong>: Web Design</li>
-            </ul>
-            <button type="button" class="btn btn-primary" data-dismiss="modal"><i class="fa fa-times"></i> Close Project</button>
+
+      <div class="contact-form">
+        <form id="portfolioForm" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="22e8f511-385a-44da-9132-0b844c3f983a" />
+          <input type="hidden" name="subject" value="New Portfolio Inquiry" />
+
+          <div class="form-group">
+            <label for="name">Your Name <span class="jp-inline">/ お名前</span></label>
+            <input type="text" id="name" name="name" required placeholder="Jane Doe / 山田 花子" />
           </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
 
-
-<!-- Portfolio Modal 12 -->
-<div class="portfolio-modal modal fade" id="portfolioModal12" tabindex="-1" role="dialog" aria-hidden="true">
-  <div class="modal-content">
-    <div class="close-modal" data-dismiss="modal">
-      <div class="lr">
-        <div class="rl"> </div>
-      </div>
-    </div>
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-8 col-lg-offset-2">
-          <div class="modal-body"> 
-            <!-- Project Details Go Here -->
-            <h2>Event Standees</h2>
-            <p class="item-intro">Print Design</p>
-            <img class="img-responsive img-centered" src="img/portfolio/12-preview.jpg" alt="">
-            <p>Concept, design and layout execution</p>
-            <ul class="list-inline">
-              <li><strong>Client</strong>: Fintellix + Ardmore Banking Services</li>
-              <li><strong>Category</strong>: Print Design</li>
-            </ul>
-            <button type="button" class="btn btn-primary" data-dismiss="modal"><i class="fa fa-times"></i> Close Project</button>
+          <div class="form-group">
+            <label for="email">Work Email <span class="jp-inline">/ メールアドレス</span></label>
+            <input type="email" id="email" name="email" required placeholder="name@company.com" />
           </div>
-        </div>
+
+          <div class="form-group">
+            <label for="message">Message <span class="jp-inline">/ メッセージ内容</span></label>
+            <textarea id="message" name="message" rows="4" required placeholder="Tell me about the role or project..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">
+            Send Message <span class="jp-inline">/ 送信する</span>
+          </button>
+          <div id="formStatus" class="form-status">
+            Thank you! Your message has been sent. / 送信が完了しました。ありがとうございます。
+          </div>
+        </form>
       </div>
     </div>
-  </div>
-</div>
+  </footer>
 
+  <script>
+    function setMode(mode) {
+      document.body.className = 'mode-' + mode;
+      document.getElementById('btn-en').classList.toggle('active', mode === 'en');
+      document.getElementById('btn-bi').classList.toggle('active', mode === 'bi');
+    }
 
-<!-- jQuery (necessary for Bootstrap's JavaScript plugins) --> 
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script> 
-<script type="text/javascript" src="js/jquery.1.11.1.js"></script> 
-<!-- Include all compiled plugins (below), or include individual files as needed --> 
-<script type="text/javascript" src="js/bootstrap.js"></script> 
-<script type="text/javascript" src="js/SmoothScroll.js"></script> 
-<script type="text/javascript" src="js/wow.min.js"></script> 
-<script type="text/javascript" src="js/jquery.prettyPhoto.js"></script> 
-<script type="text/javascript" src="js/jquery.isotope.js"></script> 
-<script type="text/javascript" src="js/jqBootstrapValidation.js"></script> 
-<script type="text/javascript" src="js/contact_me.js"></script> 
-<script type="text/javascript" src="js/owl.carousel.js"></script> 
+    function filterWork(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.work-card').forEach(card => {
+        if (cat === 'all' || card.dataset.cat === cat) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
 
-<!-- Javascripts
-    ================================================== --> 
-<script type="text/javascript" src="js/main.js"></script>
+    const form = document.getElementById('portfolioForm');
+    if (form) {
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const formData = new FormData(form);
+        const statusEl = document.getElementById('formStatus');
+        try {
+          const response = await fetch(form.action, {
+            method: 'POST',
+            body: formData
+          });
+          if (response.ok) {
+            form.reset();
+            statusEl.style.display = 'block';
+          } else {
+            alert('Submission error. Please connect via LinkedIn.');
+          }
+        } catch (err) {
+          alert('Network error. Please connect via LinkedIn.');
+        }
+      });
+    }
+
+    (function initLanguageMode() {
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = params.get('lang');
+
+      if (urlLang === 'en') {
+        setMode('en');
+        return;
+      }
+      if (urlLang === 'jp' || urlLang === 'bi') {
+        setMode('bi');
+        return;
+      }
+
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        const browserLang = (navigator.language || '').toLowerCase();
+        if (tz === 'Asia/Tokyo' || browserLang.startsWith('ja')) {
+          setMode('bi');
+        } else {
+          setMode('en');
+        }
+      } catch (e) {
+        setMode('en');
+      }
+    })();
+  </script>
 </body>
 </html>
-
-
-
-
-
-
