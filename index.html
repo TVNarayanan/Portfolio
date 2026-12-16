@@ -1384,6 +1384,176 @@
       document.getElementById('form-success').classList.remove('hidden');
       e.target.reset();
     }
+
+    function setLanguage(lang) {
+      document.body.className = 'lang-' + lang;
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-ja').classList.toggle('active', lang === 'ja');
+      document.documentElement.lang = lang;
+    }
+
+    // Automatic Japan Timezone (JST / Asia/Tokyo) Detection + URL Parameter Override
+    (function initLanguage() {
+      const params = new URLSearchParams(window.location.search);
+      const langParam = params.get('lang');
+      if (langParam === 'ja' || langParam === 'en') {
+        setLanguage(langParam);
+        return;
+      }
+
+      try {
+        const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        const offsetMinutes = new Date().getTimezoneOffset(); // JST (UTC+9) is -540
+        if (timeZone === 'Asia/Tokyo' || timeZone === 'Japan' || offsetMinutes === -540) {
+          setLanguage('ja');
+          return;
+        }
+      } catch (e) {
+        // Fallback to English if Intl is unavailable
+      }
+
+      setLanguage('en');
+    })();
+
+    // Portfolio Category Filter
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+
+        portfolioItems.forEach((item) => {
+          const cat = item.getAttribute('data-category');
+          if (filter === 'all' || cat === filter) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Lightbox Gallery with Keyboard & Touch Swipe Support
+    const slides = Array.from(portfolioItems).map((item) => {
+      const img = item.querySelector('img');
+      const titleEn = item.querySelector('h3 .en').textContent;
+      const titleJa = item.querySelector('h3 .ja').textContent;
+      return {
+        src: img.getAttribute('src'),
+        titleEn,
+        titleJa
+      };
+    });
+
+    let currentSlide = 0;
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+
+    function updateLightbox() {
+      const slide = slides[currentSlide];
+      const isJa = document.body.classList.contains('lang-ja');
+      lightboxImg.src = slide.src;
+      lightboxImg.alt = isJa ? slide.titleJa : slide.titleEn;
+      lightboxCaption.textContent = (isJa ? slide.titleJa : slide.titleEn) + ' (' + (currentSlide + 1) + ' / ' + slides.length + ')';
+    }
+
+    function openLightbox(index) {
+      currentSlide = index;
+      updateLightbox();
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function changeSlide(step) {
+      currentSlide = (currentSlide + step + slides.length) % slides.length;
+      updateLightbox();
+    }
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+      if (e.key === 'ArrowRight') changeSlide(1);
+    });
+
+    // Touch swipe for Lightbox
+    let touchStartX = 0;
+    let touchEndX = 0;
+    const lightboxInner = document.getElementById('lightbox-inner');
+
+    lightboxInner.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    lightboxInner.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      const diff = touchEndX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        if (diff > 0) {
+          changeSlide(-1);
+        } else {
+          changeSlide(1);
+        }
+      }
+    }, { passive: true });
+
+    // Web3Forms AJAX Submission
+    const contactForm = document.getElementById('contact-form');
+    const formStatus = document.getElementById('form-status');
+    const submitBtn = document.getElementById('submit-btn');
+
+    contactForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const isJa = document.body.classList.contains('lang-ja');
+      submitBtn.disabled = true;
+      formStatus.className = 'form-status';
+      formStatus.style.display = 'none';
+
+      const formData = new FormData(contactForm);
+
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData
+        });
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+          formStatus.textContent = isJa
+            ? '送信が完了しました。ありがとうございます。'
+            : 'Thank you! Your message has been sent.';
+          formStatus.className = 'form-status success';
+          contactForm.reset();
+        } else {
+          formStatus.textContent = isJa
+            ? '送信中にエラーが発生しました。時間をおいて再度お試しください。'
+            : (result.message || 'Something went wrong. Please try again.');
+          formStatus.className = 'form-status error';
+        }
+      } catch (err) {
+        formStatus.textContent = isJa
+          ? 'ネットワークエラーが発生しました。接続をご確認のうえ再度お試しください。'
+          : 'Network error. Please check your connection and try again.';
+        formStatus.className = 'form-status error';
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
   </script>
 </body>
 </html>
