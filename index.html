@@ -1385,12 +1385,7 @@
       e.target.reset();
     }
 
-    function setLanguage(lang) {
-      document.body.className = 'lang-' + lang;
-      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-      document.getElementById('btn-ja').classList.toggle('active', lang === 'ja');
-      document.documentElement.lang = lang;
-    }
+    
 
     // Automatic Japan Timezone (JST / Asia/Tokyo) Detection + URL Parameter Override
     (function initLanguage() {
