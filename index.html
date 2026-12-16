@@ -5,24 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
   <meta name="googlebot" content="noindex, nofollow" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta http-equiv="Pragma" content="no-cache" />
-  <meta http-equiv="Expires" content="0" />
+  <meta name="bingbot" content="noindex, nofollow" />
   <title>Narayanan Namboodiri | Senior Graphic &amp; Visual Designer</title>
   <style>
     :root {
-      --bg-primary: #090b10;
-      --bg-card: #131722;
-      --bg-card-elevated: #191f2e;
-      --bg-card-hover: #1e2536;
-      --border-color: #273043;
-      --border-highlight: #3a4661;
-      --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
+      --bg-page: #0a0c10;
+      --bg-surface: #131720;
+      --bg-subtle: #191f2c;
+      --text-primary: #ffffff;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
       --accent: #f59e0b;
       --accent-hover: #fbbf24;
-      --accent-text: #090b10;
+      --accent-soft: rgba(245, 158, 11, 0.12);
+      --accent-border: rgba(245, 158, 11, 0.32);
+      --border: #1e2433;
+      --border-strong: #2d3548;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.45);
+      --transition: 0.2s ease;
     }
 
     * {
@@ -36,431 +40,445 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
-      background-color: var(--bg-primary);
+      background-color: var(--bg-page);
       color: var(--text-primary);
-      line-height: 1.6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
 
-    body.lang-en .jp { display: none !important; }
-    body.lang-jp .en { display: none !important; }
+    h1, h2, h3, .brand {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      color: #ffffff;
+    }
 
     a {
       color: inherit;
       text-decoration: none;
     }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 24px;
+    img {
+      max-width: 100%;
+      display: block;
     }
 
-    /* Header & Always-Visible Navigation */
+    /* Language Toggle Visibility */
+    body.lang-en .ja {
+      display: none !important;
+    }
+    body.lang-ja .en {
+      display: none !important;
+    }
+
+    /* Header & Navigation */
     header {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background-color: rgba(9, 11, 16, 0.94);
+      z-index: 100;
+      background: rgba(10, 12, 16, 0.88);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border);
     }
 
-    .nav-bar {
+    .nav-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
-      min-height: 64px;
-      padding: 10px 0;
+      gap: 1rem;
     }
 
     .brand {
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      font-size: 0.95rem;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
       color: #ffffff;
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 24px;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
+      gap: 1.5rem;
       flex-wrap: wrap;
-      gap: 22px;
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--text-secondary);
     }
 
     .nav-links a {
-      padding: 4px 0;
-      border-bottom: 2px solid transparent;
-      transition: color 0.2s ease, border-color 0.2s ease;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color var(--transition);
     }
 
     .nav-links a:hover {
       color: var(--accent);
-      border-bottom-color: var(--accent);
     }
 
-    .lang-toggle {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      background-color: var(--bg-card-elevated);
-      border: 1px solid var(--border-color);
-      border-radius: 9999px;
-      padding: 4px;
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 3px;
     }
 
     .lang-btn {
-      border: none;
       background: transparent;
+      border: none;
       color: var(--text-secondary);
-      padding: 4px 12px;
-      border-radius: 9999px;
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all var(--transition);
+    }
+
+    .lang-btn:hover {
+      color: #ffffff;
     }
 
     .lang-btn.active {
-      background-color: var(--accent);
-      color: var(--accent-text);
+      background: var(--accent);
+      color: #0a0c10;
     }
 
-    /* Sections */
+    /* Container & Sections */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
     section {
-      padding: 80px 0;
-      border-bottom: 1px solid rgba(39, 48, 67, 0.7);
+      padding: 5rem 0;
+      border-bottom: 1px solid var(--border);
     }
 
-    .eyebrow {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--accent);
-      margin-bottom: 10px;
-      display: block;
-    }
-
-    h1 {
-      font-size: clamp(2.25rem, 5vw, 3.75rem);
+    .section-eyebrow {
+      font-size: 0.8rem;
       font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.25;
+      color: #ffffff;
+      margin-bottom: 0.9rem;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      max-width: 720px;
+      font-size: 1.02rem;
+      margin-bottom: 2.75rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 5.5rem 0 5rem;
+      background: radial-gradient(circle at 15% 20%, rgba(245, 158, 11, 0.08), transparent 48%);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 5vw, 3.6rem);
+      font-weight: 800;
       line-height: 1.15;
       letter-spacing: -0.02em;
       color: #ffffff;
-      max-width: 820px;
-      margin-bottom: 24px;
+      margin-bottom: 1.2rem;
+      max-width: 800px;
     }
 
-    h2 {
-      font-size: clamp(1.75rem, 3.5vw, 2.25rem);
-      font-weight: 700;
-      line-height: 1.25;
-      color: #ffffff;
-      margin-bottom: 16px;
-    }
-
-    .lead {
+    .hero p {
+      font-size: 1.12rem;
       color: var(--text-secondary);
-      font-size: 1.05rem;
-      max-width: 760px;
-      margin-bottom: 36px;
+      max-width: 680px;
+      margin-bottom: 2.2rem;
     }
 
-    .btn-group {
+    .hero-actions {
       display: flex;
+      gap: 0.9rem;
       flex-wrap: wrap;
-      gap: 14px;
     }
 
     .btn {
-      display: inline-block;
-      padding: 12px 24px;
-      border-radius: 8px;
-      font-size: 0.875rem;
-      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.82rem 1.6rem;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.94rem;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all var(--transition);
       border: 1px solid transparent;
     }
 
     .btn-primary {
-      background-color: var(--accent);
-      color: var(--accent-text);
+      background: var(--accent);
+      color: #0a0c10;
     }
 
     .btn-primary:hover {
-      background-color: var(--accent-hover);
+      background: var(--accent-hover);
+      transform: translateY(-1px);
     }
 
-    .btn-secondary {
-      background-color: var(--bg-card-elevated);
-      border-color: var(--border-highlight);
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      border-color: var(--border-strong);
       color: #ffffff;
     }
 
-    .btn-secondary:hover {
-      background-color: var(--bg-card-hover);
+    .btn-outline:hover {
+      background: var(--bg-subtle);
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
-    /* Capabilities Grid - Improved Inner Box Contrast */
+    /* Capabilities Grid */
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-      margin-bottom: 32px;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.5rem;
     }
 
     .card {
-      background: linear-gradient(145deg, var(--bg-card-elevated), var(--bg-card));
-      border: 1px solid var(--border-color);
-      border-top: 1px solid var(--border-highlight);
-      border-radius: 14px;
-      padding: 26px;
-      box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.55);
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+      transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
     }
 
     .card:hover {
-      border-color: var(--border-highlight);
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-md);
       transform: translateY(-2px);
     }
 
     .card h3 {
-      font-size: 1.125rem;
-      font-weight: 600;
+      font-size: 1.16rem;
+      margin-bottom: 0.7rem;
       color: #ffffff;
-      margin-bottom: 8px;
     }
 
     .card p {
-      font-size: 0.92rem;
       color: var(--text-secondary);
+      font-size: 0.95rem;
     }
 
-    /* Tools & Software Expertise */
-    .tools-box {
-      background: linear-gradient(145deg, #1b2232, #131824);
-      border: 1px solid var(--border-highlight);
-      border-radius: 16px;
-      padding: 30px;
-      box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.6);
-    }
-
-    .tools-header {
-      margin-bottom: 24px;
-    }
-
-    .tools-header h3 {
-      font-size: 1.2rem;
-      font-weight: 600;
-      color: #ffffff;
-      margin-bottom: 6px;
-    }
-
-    .tools-header p {
-      font-size: 0.92rem;
-      color: var(--text-secondary);
+    /* Tools Section */
+    .tools-wrapper {
+      margin-top: 3.5rem;
+      padding-top: 3rem;
+      border-top: 1px solid var(--border);
     }
 
     .tools-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 1.5rem;
     }
 
-    .tool-category {
-      background-color: rgba(11, 15, 25, 0.65);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 18px;
+    .tool-group {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
     }
 
-    .tool-category h4 {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 14px;
+    .tool-group h4 {
+      font-size: 0.98rem;
+      color: #ffffff;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
     }
 
-    .badge-list {
+    .tool-list {
+      list-style: none;
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+      flex-direction: column;
+      gap: 0.65rem;
     }
 
-    .badge {
-      display: inline-flex;
+    .tool-item {
+      display: flex;
       align-items: center;
-      gap: 8px;
-      background-color: var(--bg-card-elevated);
-      border: 1px solid var(--border-highlight);
-      color: #f1f5f9;
-      font-size: 0.82rem;
+      gap: 0.65rem;
+      font-size: 0.91rem;
+      color: var(--text-secondary);
       font-weight: 500;
-      padding: 6px 12px 6px 8px;
-      border-radius: 8px;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    .badge:hover {
-      background-color: var(--bg-card-hover);
-      border-color: #526387;
-    }
-
-    .tool-icon {
+    .tool-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 24px;
-      height: 24px;
-      border-radius: 5px;
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 0.73rem;
+      font-weight: 700;
       flex-shrink: 0;
     }
-
-    /* Official Brand Color Badges for Software Icons */
-    .icon-ps { background-color: #001e36; color: #31a8ff; border: 1px solid #31a8ff; }
-    .icon-ai { background-color: #330000; color: #ff9a00; border: 1px solid #ff9a00; }
-    .icon-id { background-color: #49021f; color: #ff3366; border: 1px solid #ff3366; }
-    .icon-ac { background-color: #3b0000; color: #ff4b4b; border: 1px solid #ff4b4b; }
-    .icon-pr { background-color: #00005b; color: #9999ff; border: 1px solid #9999ff; }
-    .icon-fg { background-color: #1e1e24; color: #a259ff; border: 1px solid #a259ff; }
-    .icon-web { background-color: #0f2922; color: #34d399; border: 1px solid #34d399; }
-    .icon-pp { background-color: #3b140d; color: #ff6e40; border: 1px solid #ff6e40; }
-    .icon-wd { background-color: #0d2342; color: #4da3ff; border: 1px solid #4da3ff; }
-    .icon-xl { background-color: #0b2e1b; color: #34d399; border: 1px solid #34d399; }
-    .icon-m365 { background-color: #29153d; color: #c084fc; border: 1px solid #c084fc; }
 
     /* Portfolio Filters & Grid */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 32px;
+      gap: 0.6rem;
+      margin-bottom: 2.25rem;
     }
 
     .filter-btn {
-      background-color: var(--bg-card-elevated);
-      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
       color: var(--text-secondary);
-      padding: 8px 16px;
-      border-radius: 9999px;
-      font-size: 0.8rem;
+      padding: 0.52rem 1.05rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all var(--transition);
     }
 
     .filter-btn:hover {
-      border-color: var(--border-highlight);
       color: #ffffff;
+      border-color: var(--accent);
+      background: var(--bg-subtle);
     }
 
     .filter-btn.active {
-      background-color: var(--accent);
+      background: var(--accent);
       border-color: var(--accent);
-      color: var(--accent-text);
+      color: #0a0c10;
+      font-weight: 700;
     }
 
     .portfolio-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 1.75rem;
     }
 
     .portfolio-item {
-      background: linear-gradient(160deg, var(--bg-card-elevated), var(--bg-card));
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.55);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .portfolio-item:hover {
-      border-color: var(--border-highlight);
-      transform: translateY(-3px);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
     }
 
     .portfolio-item.hidden {
       display: none;
     }
 
+    .portfolio-item:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent-border);
+    }
+
     .thumb-wrap {
       position: relative;
+      background: #0b0d12;
       aspect-ratio: 16 / 10;
-      background-color: #1f2636;
-      cursor: pointer;
       overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
     }
 
     .thumb-wrap img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.3s ease;
+      object-fit: contain;
+      transition: transform 0.35s ease;
     }
 
-    .thumb-wrap:hover img {
+    .portfolio-item:hover .thumb-wrap img {
       transform: scale(1.03);
     }
 
-    .zoom-tag {
+    .zoom-pill {
       position: absolute;
-      bottom: 10px;
-      right: 10px;
-      background-color: rgba(9, 11, 16, 0.88);
-      border: 1px solid var(--border-highlight);
-      color: #ffffff;
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 4px 10px;
+      bottom: 0.75rem;
+      right: 0.75rem;
+      background: rgba(11, 13, 18, 0.88);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.28rem 0.68rem;
       border-radius: 6px;
+      pointer-events: none;
+      box-shadow: var(--shadow-sm);
     }
 
     .portfolio-body {
-      padding: 22px;
+      padding: 1.4rem;
       flex: 1;
+      display: flex;
+      flex-direction: column;
     }
 
     .portfolio-cat {
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-size: 0.76rem;
+      font-weight: 700;
       color: var(--accent);
-      margin-bottom: 6px;
-      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.4rem;
     }
 
     .portfolio-body h3 {
-      font-size: 1.05rem;
-      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 0.55rem;
+      line-height: 1.35;
       color: #ffffff;
-      margin-bottom: 8px;
     }
 
     .portfolio-body p {
-      font-size: 0.875rem;
+      font-size: 0.91rem;
       color: var(--text-secondary);
     }
 
@@ -468,195 +486,274 @@
     .timeline {
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 1.35rem;
     }
 
-    .exp-item {
-      background: linear-gradient(145deg, var(--bg-card-elevated), var(--bg-card));
-      border: 1px solid var(--border-color);
-      border-left: 3px solid var(--accent);
-      border-radius: 14px;
-      padding: 24px;
-      box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.5);
+    .timeline-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      gap: 1.5rem;
     }
 
-    .exp-period {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.8rem;
+    @media (max-width: 720px) {
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+      }
+    }
+
+    .timeline-period {
+      font-size: 0.88rem;
+      font-weight: 700;
       color: var(--accent);
-      margin-bottom: 6px;
-      display: block;
     }
 
-    .exp-item h3 {
+    .timeline-content h3 {
       font-size: 1.15rem;
-      font-weight: 600;
+      margin-bottom: 0.2rem;
       color: #ffffff;
-      margin-bottom: 4px;
     }
 
-    .exp-org {
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: #e2e8f0;
-      margin-bottom: 10px;
-    }
-
-    .exp-item p {
+    .timeline-org {
       font-size: 0.9rem;
+      font-weight: 600;
+      color: #d1d5db;
+      margin-bottom: 0.7rem;
+    }
+
+    .timeline-content p {
       color: var(--text-secondary);
+      font-size: 0.94rem;
     }
 
     /* Contact Section */
     .contact-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 36px;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 2.25rem;
       align-items: start;
     }
 
-    .contact-meta {
-      background: linear-gradient(145deg, var(--bg-card-elevated), var(--bg-card));
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      font-size: 0.95rem;
-      color: var(--text-secondary);
+    @media (max-width: 820px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
-    .contact-meta strong {
-      color: #ffffff;
+    .contact-info {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
     }
 
-    .contact-link {
+    .info-block {
+      margin-bottom: 1.5rem;
+    }
+
+    .info-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .info-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
       color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      font-weight: 500;
-      transition: color 0.2s ease;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
     }
 
-    .contact-link:hover {
-      color: var(--accent-hover);
+    .info-value {
+      font-size: 0.98rem;
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .info-value a {
+      color: var(--accent);
+    }
+
+    .info-value a:hover {
+      text-decoration: underline;
     }
 
     .contact-form {
-      background: linear-gradient(145deg, var(--bg-card-elevated), var(--bg-card));
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
     }
 
     .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      margin-bottom: 1.2rem;
     }
 
     .form-group label {
-      font-size: 0.825rem;
-      font-weight: 500;
-      color: #e2e8f0;
-    }
-
-    .form-group input,
-    .form-group textarea {
-      background-color: var(--bg-primary);
-      border: 1px solid var(--border-highlight);
-      border-radius: 8px;
-      padding: 10px 14px;
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.42rem;
       color: #ffffff;
-      font-family: inherit;
-      font-size: 0.9rem;
     }
 
-    .form-group input:focus,
-    .form-group textarea:focus {
+    .form-control {
+      width: 100%;
+      background: #0b0d12;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.78rem 0.95rem;
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .form-control::placeholder {
+      color: var(--text-muted);
+    }
+
+    .form-control:focus {
       outline: none;
       border-color: var(--accent);
+      background: #0f131b;
     }
 
-    .form-success {
-      font-size: 0.875rem;
-      color: #34d399;
+    textarea.form-control {
+      min-height: 125px;
+      resize: vertical;
+    }
+
+    .form-status {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
       font-weight: 500;
+      display: none;
     }
 
-    .form-success.hidden {
-      display: none;
+    .form-status.success {
+      display: block;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+
+    .form-status.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
     }
 
     /* Footer */
     footer {
-      padding: 32px 0;
+      padding: 2.25rem 0;
       text-align: center;
-      font-size: 0.825rem;
       color: var(--text-muted);
+      font-size: 0.86rem;
     }
 
     /* Lightbox Modal */
     .lightbox {
       position: fixed;
       inset: 0;
-      z-index: 50;
-      background-color: rgba(5, 7, 12, 0.94);
-      display: flex;
+      z-index: 999;
+      background: rgba(10, 12, 16, 0.94);
+      display: none;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 1.5rem;
     }
 
-    .lightbox.hidden {
-      display: none;
+    .lightbox.open {
+      display: flex;
     }
 
-    .lightbox img {
-      max-width: 90vw;
-      max-height: 85vh;
-      border-radius: 8px;
-      border: 1px solid var(--border-highlight);
+    .lightbox-inner {
+      position: relative;
+      max-width: 1100px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
-    .lb-btn {
-      position: absolute;
-      background-color: var(--bg-card-elevated);
-      border: 1px solid var(--border-highlight);
+    .lightbox-img {
+      max-height: 76vh;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+      background: #131720;
+      border: 1px solid var(--border-strong);
+    }
+
+    .lightbox-caption {
+      margin-top: 1rem;
+      text-align: center;
       color: #ffffff;
-      width: 44px;
-      height: 44px;
-      border-radius: 9999px;
-      font-size: 1.25rem;
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.5rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: #ffffff;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 1.4rem;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: all var(--transition);
     }
 
-    .lb-close { top: 20px; right: 24px; }
-    .lb-prev { left: 20px; }
-    .lb-next { right: 20px; }
+    .lightbox-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: #ffffff;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+    }
 
-    @media (max-width: 640px) {
-      .nav-bar {
-        justify-content: space-between;
-      }
-      .nav-right {
-        width: 100%;
-        justify-content: space-between;
-        border-top: 1px solid var(--border-color);
-        padding-top: 8px;
-      }
-      .nav-links {
-        gap: 14px;
-        font-size: 0.8rem;
-      }
-      section { padding: 56px 0; }
+    .lightbox-nav:hover,
+    .lightbox-close:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0a0c10;
+    }
+
+    .lightbox-prev {
+      left: 1.25rem;
+    }
+
+    .lightbox-next {
+      right: 1.25rem;
     }
   </style>
 </head>
@@ -664,47 +761,60 @@
 
   <!-- Header -->
   <header>
-    <div class="container nav-bar">
+    <div class="nav-container">
       <a href="#" class="brand">NARAYANAN NAMBOODIRI</a>
-
-      <div class="nav-right">
-        <nav class="nav-links" aria-label="Primary Navigation">
-          <a href="#about"><span class="en">About</span><span class="jp">概要</span></a>
-          <a href="#tools"><span class="en">Tools</span><span class="jp">ツール</span></a>
-          <a href="#portfolio"><span class="en">Portfolio</span><span class="jp">実績</span></a>
-          <a href="#experience"><span class="en">Experience</span><span class="jp">経歴</span></a>
-          <a href="#contact"><span class="en">Contact</span><span class="jp">連絡先</span></a>
-        </nav>
-
-        <div class="lang-toggle">
-          <button id="btn-en" class="lang-btn active" onclick="setLang('en')">EN</button>
-          <button id="btn-jp" class="lang-btn" onclick="setLang('jp')">日本語</button>
+      <nav class="nav-links">
+        <a href="#about">
+          <span class="en">About</span>
+          <span class="ja">概要</span>
+        </a>
+        <a href="#tools">
+          <span class="en">Tools</span>
+          <span class="ja">ツール</span>
+        </a>
+        <a href="#portfolio">
+          <span class="en">Portfolio</span>
+          <span class="ja">実績</span>
+        </a>
+        <a href="#experience">
+          <span class="en">Experience</span>
+          <span class="ja">経歴</span>
+        </a>
+        <a href="#contact">
+          <span class="en">Contact</span>
+          <span class="ja">連絡先</span>
+        </a>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" id="btn-en" onclick="setLanguage('en')">EN</button>
+          <button type="button" class="lang-btn" id="btn-ja" onclick="setLanguage('ja')">日本語</button>
         </div>
-      </div>
+      </nav>
     </div>
   </header>
 
   <!-- Hero -->
-  <section>
+  <section class="hero">
     <div class="container">
-      <span class="eyebrow">
-        <span class="en">Senior Graphic &amp; Visual Designer • 20+ Years Experience</span>
-        <span class="jp">シニア・グラフィック＆ビジュアルデザイナー（経験20年以上）</span>
-      </span>
+      <div class="hero-badge">
+        <span class="en">Senior Graphic &amp; Visual Designer &bull; 20+ Years Experience</span>
+        <span class="ja">シニア・グラフィック＆ビジュアルデザイナー（経験20年以上）</span>
+      </div>
       <h1>
         <span class="en">Design with clarity &amp; character.</span>
-        <span class="jp">明快さと個性を大切にしたデザイン</span>
+        <span class="ja">明快さと個性を大切にしたデザイン</span>
       </h1>
-      <p class="lead">
+      <p>
         <span class="en">Creative Design Manager specializing in brand identity, enterprise campaigns, executive presentations, UI/web design, and print production across global markets.</span>
-        <span class="jp">ブランディング、企業キャンペーン、エグゼクティブ向けプレゼン資料、Web・UIデザイン、印刷制作まで、20年以上の実務経験を持つデザインマネージャーです。</span>
+        <span class="ja">ブランディング、企業キャンペーン、エグゼクティブ向けプレゼン資料、Web・UIデザイン、印刷制作まで、グローバル市場で20年以上の実務経験を持つデザインマネージャーです。</span>
       </p>
-      <div class="btn-group">
+      <div class="hero-actions">
         <a href="#portfolio" class="btn btn-primary">
-          <span class="en">Explore Selected Work</span><span class="jp">作品を見る</span>
+          <span class="en">Explore Selected Work</span>
+          <span class="ja">作品を見る</span>
         </a>
-        <a href="#contact" class="btn btn-secondary">
-          <span class="en">Send a Message</span><span class="jp">お問い合わせ</span>
+        <a href="#contact" class="btn btn-outline">
+          <span class="en">Send a Message</span>
+          <span class="ja">お問い合わせ</span>
         </a>
       </div>
     </div>
@@ -713,169 +823,125 @@
   <!-- 01 / Profile & Capabilities -->
   <section id="about">
     <div class="container">
-      <span class="eyebrow">
+      <div class="section-eyebrow">
         <span class="en">01 / Profile &amp; Capabilities</span>
-        <span class="jp">01 / プロフィール・専門領域</span>
-      </span>
-      <h2>
+        <span class="ja">01 / プロフィール・専門領域</span>
+      </div>
+      <h2 class="section-title">
         <span class="en">Creative leadership grounded in craft.</span>
-        <span class="jp">確かな技術に裏打ちされたクリエイティブ統括</span>
+        <span class="ja">確かな技術に裏打ちされたクリエイティブ統括</span>
       </h2>
-      <p class="lead">
+      <p class="section-subtitle">
         <span class="en">Over two decades translating complex business and technology stories into cohesive visual systems for global enterprises, agencies, and commercial brands.</span>
-        <span class="jp">20年以上にわたり、グローバル企業や広告代理店において、複雑なビジネスやテクノロジーの情報を明快で一貫性のあるビジュアルシステムへと落とし込んできました。</span>
+        <span class="ja">20年以上にわたり、グローバル企業や広告代理店において、複雑なビジネスやテクノロジーの情報を明快で一貫性のあるビジュアルシステムへと落とし込んできました。</span>
       </p>
 
       <div class="grid-2">
         <div class="card">
           <h3>
             <span class="en">Brand &amp; Visual Identity</span>
-            <span class="jp">ブランド＆アイデンティティ</span>
+            <span class="ja">ブランド＆アイデンティティ</span>
           </h3>
           <p>
-            <span class="en">Logo systems, brand governance, visual guidelines, and launch identities including Reforge, TechM Orion, AppGinieZ, and iProfit.</span>
-            <span class="jp">ロゴ開発、ブランドガイドライン策定、ビジュアルシステム構築（Reforge、TechM Orion、AppGinieZ、iProfitなどの立ち上げ実績）。</span>
+            <span class="en">Logo systems, brand governance, visual guidelines, and launch identities including Reforge, Promore, TechM Orion, AppGinieZ, and iProfit, to name a few.</span>
+            <span class="ja">ロゴ開発、ブランドガイドライン策定、ビジュアルシステム構築（Reforge、Promore、TechM Orion、AppGinieZ、iProfitなどの立ち上げ実績）。</span>
           </p>
         </div>
 
         <div class="card">
           <h3>
             <span class="en">Enterprise &amp; Social Campaigns</span>
-            <span class="jp">企業・SNSキャンペーン</span>
+            <span class="ja">企業・SNSキャンペーン</span>
           </h3>
           <p>
-            <span class="en">Global event branding, co-branded partner assets (Intel, IBM watsonx), social creatives, and digital ad campaigns.</span>
-            <span class="jp">グローバルイベントのブランディング、IntelやIBM watsonxとの共同プロモーション素材、SNSおよびデジタル広告制作。</span>
+            <span class="en">Global event branding, co-branded partner assets, social media creatives, and multi-channel digital ad campaigns.</span>
+            <span class="ja">グローバルイベントのブランディング、共同プロモーション素材、SNSクリエイティブ、マルチチャネルのデジタル広告制作。</span>
           </p>
         </div>
 
         <div class="card">
           <h3>
-            <span class="en">Executive Presentations</span>
-            <span class="jp">プレゼン資料デザイン</span>
+            <span class="en">Corporate Presentations</span>
+            <span class="ja">コーポレート・プレゼン資料</span>
           </h3>
           <p>
-            <span class="en">C-suite keynote decks, Vision FY27 roadmaps, sales pitch storytelling, and data-driven infographics.</span>
-            <span class="jp">経営層向けキーノート資料、事業戦略ロードマップ（Vision FY27）、営業提案書、インフォグラフィックによる情報設計。</span>
+            <span class="en">C-suite keynote decks, strategic roadmaps, sales pitch storytelling, and data-driven infographics.</span>
+            <span class="ja">経営層向けキーノート資料、事業戦略ロードマップ、営業提案書、インフォグラフィックによる明快な情報設計。</span>
           </p>
         </div>
 
         <div class="card">
           <h3>
             <span class="en">UI / Web &amp; Print Production</span>
-            <span class="jp">Web・印刷制作全般</span>
+            <span class="ja">Web・印刷制作全般</span>
           </h3>
           <p>
             <span class="en">Responsive web layouts, email newsletters, brochures, packaging, and press-ready production using Adobe CC, Figma &amp; Premiere Pro.</span>
-            <span class="jp">レスポンシブWebデザイン、HTMLメール、パンフレット、パッケージ、入稿データ制作（Adobe CC、Figma、Premiere Pro対応）。</span>
+            <span class="ja">レスポンシブWebデザイン、HTMLメール、パンフレット、パッケージ、入稿データ制作（Adobe CC、Figma、Premiere Pro対応）。</span>
           </p>
         </div>
       </div>
 
-      <!-- Tools & Software Expertise with Brand Icons -->
-      <div id="tools" class="tools-box">
-        <div class="tools-header">
-          <h3>
-            <span class="en">Tools &amp; Software Expertise</span>
-            <span class="jp">使用ツール・ソフトウェア専門スキル</span>
-          </h3>
-          <p>
-            <span class="en">Hands-on mastery and working knowledge across industry-standard creative, UI/UX, pre-press, and Microsoft 365 business platforms.</span>
-            <span class="jp">デザイン・UI制作・印刷入稿からMicrosoft 365によるビジネス資料作成まで、実務レベルの専門知識と操作スキルを備えています。</span>
-          </p>
-        </div>
+      <!-- Tools & Software Expertise -->
+      <div class="tools-wrapper" id="tools">
+        <h3 class="section-title" style="font-size: 1.65rem;">
+          <span class="en">Tools &amp; Software Expertise</span>
+          <span class="ja">使用ツール・ソフトウェア専門スキル</span>
+        </h3>
+        <p class="section-subtitle">
+          <span class="en">Hands-on mastery and working knowledge across industry-standard creative, UI/UX, generative AI, pre-press, and Microsoft 365 platforms.</span>
+          <span class="ja">デザイン・UI制作・生成AIツール・印刷入稿からMicrosoft 365によるビジネス資料作成まで、実務レベルの専門知識と操作スキルを備えています。</span>
+        </p>
 
         <div class="tools-grid">
-          <!-- Adobe CC -->
-          <div class="tool-category">
-            <h4>
-              <span class="en">Adobe Creative Cloud</span>
-              <span class="jp">Adobe Creative Cloud</span>
-            </h4>
-            <div class="badge-list">
-              <span class="badge">
-                <span class="tool-icon icon-ps">Ps</span>
-                <span>Adobe Photoshop</span>
-              </span>
-              <span class="badge">
-                <span class="tool-icon icon-ai">Ai</span>
-                <span>Adobe Illustrator</span>
-              </span>
-              <span class="badge">
-                <span class="tool-icon icon-id">Id</span>
-                <span>Adobe InDesign</span>
-              </span>
-              <span class="badge">
-                <span class="tool-icon icon-ac">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-1.5 5-4.5 11-7 14 3-1.5 9.5-3.5 14-3-3.5-2-6-6.5-7-11z"/></svg>
-                </span>
-                <span>Adobe Acrobat Pro</span>
-              </span>
-              <span class="badge">
-                <span class="tool-icon icon-pr">Pr</span>
-                <span>Adobe Premiere Pro</span>
-              </span>
-            </div>
+          <div class="tool-group">
+            <h4>Adobe Creative Cloud</h4>
+            <ul class="tool-list">
+              <li class="tool-item"><span class="tool-badge">Ps</span> Adobe Photoshop</li>
+              <li class="tool-item"><span class="tool-badge">Ai</span> Adobe Illustrator</li>
+              <li class="tool-item"><span class="tool-badge">Id</span> Adobe InDesign</li>
+              <li class="tool-item"><span class="tool-badge">Pdf</span> Adobe Acrobat Pro</li>
+              <li class="tool-item"><span class="tool-badge">Pr</span> Adobe Premiere Pro</li>
+            </ul>
           </div>
 
-          <!-- UI / Digital -->
-          <div class="tool-category">
+          <div class="tool-group">
             <h4>
               <span class="en">UI / UX &amp; Digital Production</span>
-              <span class="jp">UI / UX・デジタル制作</span>
+              <span class="ja">UI / UX・デジタル制作</span>
             </h4>
-            <div class="badge-list">
-              <span class="badge">
-                <span class="tool-icon icon-fg">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 2h7a3.5 3.5 0 0 1 0 7h-7a3.5 3.5 0 0 1 0-7zm0 7h3.5v7H8.5a3.5 3.5 0 0 1 0-7zm0 7H12v3.5a3.5 3.5 0 1 1-3.5-3.5zm7-7a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z"/></svg>
-                </span>
-                <span>Figma</span>
-              </span>
-              <span class="badge">
-                <span class="tool-icon icon-web">&lt;/&gt;</span>
-                <span>HTML5 / CSS3</span>
-              </span>
-              <span class="badge">
-                <span class="tool-icon icon-web">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-                </span>
-                <span>Responsive Email</span>
-              </span>
-              <span class="badge">
-                <span class="tool-icon icon-web">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-                </span>
-                <span>Digital Pre-Press</span>
-              </span>
-            </div>
+            <ul class="tool-list">
+              <li class="tool-item"><span class="tool-badge">Fg</span> Figma</li>
+              <li class="tool-item"><span class="tool-badge">&lt;/&gt;</span> HTML5 / CSS3</li>
+              <li class="tool-item"><span class="tool-badge">@</span> Responsive Email</li>
+              <li class="tool-item"><span class="tool-badge">DP</span> Digital Pre-Press</li>
+            </ul>
           </div>
 
-          <!-- Microsoft 365 -->
-          <div class="tool-category">
+          <div class="tool-group">
+            <h4>
+              <span class="en">GenAI &amp; Creative AI Workflows</span>
+              <span class="ja">生成AI・クリエイティブAIツール</span>
+            </h4>
+            <ul class="tool-list">
+              <li class="tool-item"><span class="tool-badge">AI</span> Adobe Firefly</li>
+              <li class="tool-item"><span class="tool-badge">Co</span> Microsoft Copilot</li>
+              <li class="tool-item"><span class="tool-badge">AI</span> ChatGPT / Gemini</li>
+              <li class="tool-item"><span class="tool-badge">VI</span> Visual Ideation</li>
+            </ul>
+          </div>
+
+          <div class="tool-group">
             <h4>
               <span class="en">Microsoft 365 &amp; Enterprise Office</span>
-              <span class="jp">Microsoft 365・オフィスツール</span>
+              <span class="ja">Microsoft 365・オフィスツール</span>
             </h4>
-            <div class="badge-list">
-              <span class="badge">
-                <span class="tool-icon icon-pp">P</span>
-                <span>Microsoft PowerPoint</span>
-              </span>
-              <span class="badge">
-                <span class="tool-icon icon-wd">W</span>
-                <span>Microsoft Word</span>
-              </span>
-              <span class="badge">
-                <span class="tool-icon icon-xl">X</span>
-                <span>Microsoft Excel</span>
-              </span>
-              <span class="badge">
-                <span class="tool-icon icon-m365">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8.5v8.5H3V3zm9.5 0H21v8.5h-8.5V3zM3 12.5h8.5V21H3v-8.5zm9.5 0H21V21h-8.5v-8.5z"/></svg>
-                </span>
-                <span>Microsoft 365</span>
-              </span>
-            </div>
+            <ul class="tool-list">
+              <li class="tool-item"><span class="tool-badge">P</span> Microsoft PowerPoint</li>
+              <li class="tool-item"><span class="tool-badge">W</span> Microsoft Word</li>
+              <li class="tool-item"><span class="tool-badge">X</span> Microsoft Excel</li>
+              <li class="tool-item"><span class="tool-badge">365</span> Microsoft 365</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -885,419 +951,392 @@
   <!-- 02 / Selected Work -->
   <section id="portfolio">
     <div class="container">
-      <span class="eyebrow">
+      <div class="section-eyebrow">
         <span class="en">02 / Selected Work</span>
-        <span class="jp">02 / 制作実績</span>
-      </span>
-      <h2>
+        <span class="ja">02 / 制作実績</span>
+      </div>
+      <h2 class="section-title">
         <span class="en">Featured projects &amp; visual library.</span>
-        <span class="jp">厳選プロジェクト一覧</span>
+        <span class="ja">厳選プロジェクト一覧</span>
       </h2>
-      <p class="lead">
+      <p class="section-subtitle">
         <span class="en">Tap or click any slide to zoom in, swipe left/right on mobile, or use keyboard arrows to browse.</span>
-        <span class="jp">画像をクリック（タップ）すると拡大表示され、スワイプや前後矢印でスライドを切り替えられます。</span>
+        <span class="ja">画像をクリック（タップ）すると拡大表示され、スワイプや前後矢印でスライドを切り替えられます。</span>
       </p>
 
-      <div class="filter-bar">
-        <button class="filter-btn active" onclick="filterWork('all', this)">
-          <span class="en">All Work (13)</span><span class="jp">すべて (13)</span>
+      <div class="filter-bar" role="tablist">
+        <button type="button" class="filter-btn active" data-filter="all">
+          <span class="en">All Work (12)</span>
+          <span class="ja">すべて (12)</span>
         </button>
-        <button class="filter-btn" onclick="filterWork('branding', this)">
-          <span class="en">Branding &amp; Identity</span><span class="jp">ブランド</span>
+        <button type="button" class="filter-btn" data-filter="branding">
+          <span class="en">Branding &amp; Identity</span>
+          <span class="ja">ブランド</span>
         </button>
-        <button class="filter-btn" onclick="filterWork('enterprise', this)">
-          <span class="en">Enterprise &amp; Decks</span><span class="jp">企業・資料</span>
+        <button type="button" class="filter-btn" data-filter="enterprise">
+          <span class="en">Social Media, Enterprise &amp; Decks</span>
+          <span class="ja">SNS・企業・資料</span>
         </button>
-        <button class="filter-btn" onclick="filterWork('digital', this)">
-          <span class="en">Web &amp; Digital</span><span class="jp">Web・デジタル</span>
+        <button type="button" class="filter-btn" data-filter="web">
+          <span class="en">Web &amp; Digital</span>
+          <span class="ja">Web・デジタル</span>
         </button>
-        <button class="filter-btn" onclick="filterWork('print', this)">
-          <span class="en">Print &amp; Brochures</span><span class="jp">印刷・広告</span>
+        <button type="button" class="filter-btn" data-filter="print">
+          <span class="en">Print &amp; Brochures</span>
+          <span class="ja">印刷・広告</span>
         </button>
       </div>
 
-      <div class="portfolio-grid">
+      <div class="portfolio-grid" id="portfolio-grid">
         <!-- 1 -->
         <article class="portfolio-item" data-category="branding">
           <div class="thumb-wrap" onclick="openLightbox(0)">
-            <img src="img/portfolio/13.jpg" alt="Reforge and TechM Brand Identities" />
-            <span class="zoom-tag"><span class="en">Zoom</span><span class="jp">拡大</span></span>
+            <img src="img/portfolio/13.jpg" alt="Reforge and TechM Brand Identities" loading="lazy" />
+            <span class="zoom-pill"><span class="en">Zoom</span><span class="ja">拡大</span></span>
           </div>
           <div class="portfolio-body">
-            <span class="portfolio-cat"><span class="en">Brand Identity</span><span class="jp">ブランド開発</span></span>
-            <h3>
-              <span class="en">Reforge &amp; TechM Brand Identities (2024–2026)</span>
-              <span class="jp">新規ブランド立ち上げ（2024–2026）</span>
-            </h3>
-            <p>
-              <span class="en">End-to-end brand identity creation, logo systems, and collateral for Reforge (2026), TechM AppGinieZ (2025), and TechM Orion (2024).</span>
-              <span class="jp">Reforge（2026）、TechM AppGinieZ（2025）、TechM Orion（2024）のロゴ開発、ビジュアルシステム設計およびブランドツール制作。</span>
-            </p>
+            <div class="portfolio-cat"><span class="en">Brand Identity</span><span class="ja">ブランド開発</span></div>
+            <h3><span class="en">Reforge &amp; TechM Brand Identities (2024–2026)</span><span class="ja">新規ブランド立ち上げ（2024–2026）</span></h3>
+            <p><span class="en">End-to-end brand identity creation, logo systems, and collateral for Reforge (2026), TechM AppGinieZ (2025), and TechM Orion (2024).</span><span class="ja">Reforge（2026）、TechM AppGinieZ（2025）、TechM Orion（2024）のロゴ開発、ビジュアルシステム設計およびブランドツール制作。</span></p>
           </div>
         </article>
 
         <!-- 2 -->
         <article class="portfolio-item" data-category="enterprise">
           <div class="thumb-wrap" onclick="openLightbox(1)">
-            <img src="img/portfolio/14.jpg" alt="Global Summit and Social Media Campaigns" />
-            <span class="zoom-tag"><span class="en">Zoom</span><span class="jp">拡大</span></span>
+            <img src="img/portfolio/14.jpg" alt="Global Summit and Social Media Campaigns" loading="lazy" />
+            <span class="zoom-pill"><span class="en">Zoom</span><span class="ja">拡大</span></span>
           </div>
           <div class="portfolio-body">
-            <span class="portfolio-cat"><span class="en">Digital &amp; Event Campaigns</span><span class="jp">イベント・SNS施策</span></span>
-            <h3>
-              <span class="en">Global Summit &amp; Social Media Campaigns</span>
-              <span class="jp">国際会議・SNSキャンペーン</span>
-            </h3>
-            <p>
-              <span class="en">Omnichannel campaign creatives for ACG Mid-Year Conference 2026, Oracle Health &amp; Life Sciences Summit, and #TogetherWeRise AI series.</span>
-              <span class="jp">ACG Mid-Year Conference 2026、Oracle Health Summit、Agentic AIシリーズなどの国際イベント・SNS向けキービジュアル制作。</span>
-            </p>
+            <div class="portfolio-cat"><span class="en">Social Media &amp; Event Campaigns</span><span class="ja">SNS・イベント施策</span></div>
+            <h3><span class="en">Global Summit &amp; Social Media Campaigns</span><span class="ja">国際会議・SNSキャンペーン</span></h3>
+            <p><span class="en">Omnichannel campaign creatives for ACG Mid-Year Conference 2026, Oracle Health &amp; Life Sciences Summit, and #TogetherWeRise AI series.</span><span class="ja">ACG Mid-Year Conference 2026、Oracle Health Summit、Agentic AIシリーズなどの国際イベント・SNS向けキービジュアル制作。</span></p>
           </div>
         </article>
 
         <!-- 3 -->
         <article class="portfolio-item" data-category="enterprise">
           <div class="thumb-wrap" onclick="openLightbox(2)">
-            <img src="img/portfolio/15.jpg" alt="Corporate Presentations and Vision FY27" />
-            <span class="zoom-tag"><span class="en">Zoom</span><span class="jp">拡大</span></span>
+            <img src="img/portfolio/15.jpg" alt="Corporate Presentations and Strategic Roadmaps" loading="lazy" />
+            <span class="zoom-pill"><span class="en">Zoom</span><span class="ja">拡大</span></span>
           </div>
           <div class="portfolio-body">
-            <span class="portfolio-cat"><span class="en">Presentation Design</span><span class="jp">プレゼン資料設計</span></span>
-            <h3>
-              <span class="en">Corporate Presentations &amp; Vision FY'27</span>
-              <span class="jp">経営戦略・企業概要プレゼン</span>
-            </h3>
-            <p>
-              <span class="en">Art direction and slide architecture for corporate overviews, Vision FY'27 strategic roadmaps, ESG metrics, and client case studies.</span>
-              <span class="jp">企業概要、Vision FY27戦略ロードマップ、ESG指標、顧客導入事例などの経営層向けプレゼンテーション資料およびマスターテンプレート設計。</span>
-            </p>
+            <div class="portfolio-cat"><span class="en">Presentation Design</span><span class="ja">プレゼン資料設計</span></div>
+            <h3><span class="en">Corporate Presentations &amp; Strategic Roadmaps</span><span class="ja">経営戦略・企業概要プレゼン</span></h3>
+            <p><span class="en">Art direction and slide architecture for corporate overviews, strategic roadmaps, ESG metrics, and client case studies.</span><span class="ja">企業概要、事業戦略ロードマップ、ESG指標、顧客導入事例などの経営層向けプレゼンテーション資料およびマスターテンプレート設計。</span></p>
           </div>
         </article>
 
         <!-- 4 -->
         <article class="portfolio-item" data-category="enterprise">
           <div class="thumb-wrap" onclick="openLightbox(3)">
-            <img src="img/portfolio/16.jpg" alt="IBM watsonx and Intel Partner Case Studies" />
-            <span class="zoom-tag"><span class="en">Zoom</span><span class="jp">拡大</span></span>
+            <img src="img/portfolio/16.jpg" alt="Enterprise Partner Case Studies" loading="lazy" />
+            <span class="zoom-pill"><span class="en">Zoom</span><span class="ja">拡大</span></span>
           </div>
           <div class="portfolio-body">
-            <span class="portfolio-cat"><span class="en">Enterprise Partner Campaigns</span><span class="jp">共同プロモーション</span></span>
-            <h3>
-              <span class="en">IBM watsonx &amp; Intel Co-Branded Case Studies</span>
-              <span class="jp">IBM・Intel共同事例</span>
-            </h3>
-            <p>
-              <span class="en">Co-branded digital case studies highlighting IBM watsonx enterprise AI intelligence, Cloud BlazeTech benchmarks, and $1.5M Azure savings.</span>
-              <span class="jp">IBM watsonxによるエンタープライズAI活用およびIntel共同クラウド・Azureモダナイゼーション事例を紹介するデジタルビジュアル制作。</span>
-            </p>
+            <div class="portfolio-cat"><span class="en">Enterprise Partner Campaigns</span><span class="ja">共同プロモーション</span></div>
+            <h3><span class="en">Enterprise Technology &amp; Cloud Case Studies</span><span class="ja">エンタープライズ技術・クラウド導入事例</span></h3>
+            <p><span class="en">Co-branded digital case studies highlighting enterprise AI intelligence, cloud performance benchmarks, and modernization impact.</span><span class="ja">エンタープライズAI活用およびクラウド基盤のモダナイゼーション事例を紹介する共同プロモーション用デジタルビジュアル制作。</span></p>
           </div>
         </article>
 
         <!-- 5 -->
         <article class="portfolio-item" data-category="print">
           <div class="thumb-wrap" onclick="openLightbox(4)">
-            <img src="img/portfolio/17.jpg" alt="Multi-Channel Brochures and Print Library" />
-            <span class="zoom-tag"><span class="en">Zoom</span><span class="jp">拡大</span></span>
+            <img src="img/portfolio/17.jpg" alt="Multi-Channel Brochures and Print Library" loading="lazy" />
+            <span class="zoom-pill"><span class="en">Zoom</span><span class="ja">拡大</span></span>
           </div>
           <div class="portfolio-body">
-            <span class="portfolio-cat"><span class="en">Omnichannel Library</span><span class="jp">総合制作ライブラリ</span></span>
-            <h3>
-              <span class="en">Multi-Channel Brochures, Newsletters &amp; Ads</span>
-              <span class="jp">パンフレット・広告・Web展開</span>
-            </h3>
-            <p>
-              <span class="en">Curated cross-media deliverables spanning corporate tri-fold brochures, responsive email templates, print ads, and web portals.</span>
-              <span class="jp">企業パンフレット、レスポンシブHTMLニュースレター、新聞・雑誌広告、Webサイトまで一貫したブランド表現で制作した総合実績。</span>
-            </p>
+            <div class="portfolio-cat"><span class="en">Omnichannel Library</span><span class="ja">総合制作ライブラリ</span></div>
+            <h3><span class="en">Multi-Channel Brochures, Newsletters &amp; Ads</span><span class="ja">パンフレット・広告・Web展開</span></h3>
+            <p><span class="en">Curated cross-media deliverables spanning corporate tri-fold brochures, responsive email templates, print ads, and web portals.</span><span class="ja">企業パンフレット、レスポンシブHTMLニュースレター、新聞・雑誌広告、Webサイトまで一貫したブランド表現で制作した総合実績。</span></p>
           </div>
         </article>
 
         <!-- 6 -->
         <article class="portfolio-item" data-category="branding">
           <div class="thumb-wrap" onclick="openLightbox(5)">
-            <img src="img/portfolio/06.jpg" alt="Corporate Identity & Brand Systems" />
-            <span class="zoom-tag"><span class="en">Zoom</span><span class="jp">拡大</span></span>
+            <img src="img/portfolio/06.jpg" alt="Corporate Identity & Brand Systems" loading="lazy" />
+            <span class="zoom-pill"><span class="en">Zoom</span><span class="ja">拡大</span></span>
           </div>
           <div class="portfolio-body">
-            <span class="portfolio-cat"><span class="en">Branding &amp; Identity</span><span class="jp">ブランド構築</span></span>
-            <h3>
-              <span class="en">Multi-Industry Brand &amp; Logo Portfolio</span>
-              <span class="jp">企業・製品ロゴデザイン集</span>
-            </h3>
-            <p>
-              <span class="en">Comprehensive brand marks and visual identity systems created for iProfit, CONECT, Magna Porta, Skincare, and FOUND once.</span>
-              <span class="jp">iProfit、CONECT、Magna Porta、Skincare、FOUND onceなど、多様な業界のブランドマークおよびアイデンティティ設計。</span>
-            </p>
+            <div class="portfolio-cat"><span class="en">Branding &amp; Identity</span><span class="ja">ブランド構築</span></div>
+            <h3><span class="en">Multi-Industry Brand &amp; Logo Portfolio</span><span class="ja">企業・製品ロゴデザイン集</span></h3>
+            <p><span class="en">Comprehensive brand marks and visual identity systems created for iProfit, CONECT, Magna Porta, Skincare, and FOUND once.</span><span class="ja">iProfit、CONECT、Magna Porta、Skincare、FOUND onceなど、多様な業界のブランドマークおよびアイデンティティ設計。</span></p>
           </div>
         </article>
 
         <!-- 7 -->
-        <article class="portfolio-item" data-category="digital">
+        <article class="portfolio-item" data-category="web">
           <div class="thumb-wrap" onclick="openLightbox(6)">
-            <img src="img/portfolio/01.jpg" alt="Tri-Buy Recruitment Web Design" />
-            <span class="zoom-tag"><span class="en">Zoom</span><span class="jp">拡大</span></span>
+            <img src="img/portfolio/01.jpg" alt="Tri-Buy Recruitment Web Design" loading="lazy" />
+            <span class="zoom-pill"><span class="en">Zoom</span><span class="ja">拡大</span></span>
           </div>
           <div class="portfolio-body">
-            <span class="portfolio-cat"><span class="en">Web &amp; UI Design</span><span class="jp">Webデザイン</span></span>
-            <h3>
-              <span class="en">Tri-Buy Recruitment Platform</span>
-              <span class="jp">採用プラットフォームWebサイト</span>
-            </h3>
-            <p>
-              <span class="en">Responsive web interface and user experience design for a UK-based recruitment business.</span>
-              <span class="jp">英国の人材採用サービス企業向けに、視認性と使いやすさを重視したWebインターフェースを構築。</span>
-            </p>
+            <div class="portfolio-cat"><span class="en">Web &amp; UI Design</span><span class="ja">Webデザイン</span></div>
+            <h3><span class="en">Tri-Buy Recruitment Platform</span><span class="ja">採用プラットフォームWebサイト</span></h3>
+            <p><span class="en">Responsive web interface and user experience design for a UK-based recruitment business.</span><span class="ja">英国の人材採用サービス企業向けに、視認性と使いやすさを重視したWebインターフェースを構築。</span></p>
           </div>
         </article>
 
         <!-- 8 -->
-        <article class="portfolio-item" data-category="digital">
+        <article class="portfolio-item" data-category="web">
           <div class="thumb-wrap" onclick="openLightbox(7)">
-            <img src="img/portfolio/11.jpg" alt="Promore Website Redesign" />
-            <span class="zoom-tag"><span class="en">Zoom</span><span class="jp">拡大</span></span>
+            <img src="img/portfolio/11.jpg" alt="Promore Website Redesign" loading="lazy" />
+            <span class="zoom-pill"><span class="en">Zoom</span><span class="ja">拡大</span></span>
           </div>
           <div class="portfolio-body">
-            <span class="portfolio-cat"><span class="en">Web &amp; Branding</span><span class="jp">Webリニューアル</span></span>
-            <h3>
-              <span class="en">Promore Website Redesign</span>
-              <span class="jp">コーポレートサイト刷新</span>
-            </h3>
-            <p>
-              <span class="en">Complete visual overhaul, information architecture, and digital brand rollout.</span>
-              <span class="jp">ブランド刷新に伴い、情報設計からビジュアルデザイン、デジタル展開まで一貫して担当。</span>
-            </p>
+            <div class="portfolio-cat"><span class="en">Web &amp; Branding</span><span class="ja">Webリニューアル</span></div>
+            <h3><span class="en">Promore Website Redesign</span><span class="ja">コーポレートサイト刷新</span></h3>
+            <p><span class="en">Complete visual overhaul, information architecture, and digital brand rollout.</span><span class="ja">ブランド刷新に伴い、情報設計からビジュアルデザイン、デジタル展開まで一貫して担当。</span></p>
           </div>
         </article>
 
         <!-- 9 -->
-        <article class="portfolio-item" data-category="digital">
+        <article class="portfolio-item" data-category="web">
           <div class="thumb-wrap" onclick="openLightbox(8)">
-            <img src="img/portfolio/08.jpg" alt="Enterprise Application UI" />
-            <span class="zoom-tag"><span class="en">Zoom</span><span class="jp">拡大</span></span>
+            <img src="img/portfolio/08.jpg" alt="Enterprise Application UI" loading="lazy" />
+            <span class="zoom-pill"><span class="en">Zoom</span><span class="ja">拡大</span></span>
           </div>
           <div class="portfolio-body">
-            <span class="portfolio-cat"><span class="en">Application UI</span><span class="jp">アプリUI設計</span></span>
-            <h3>
-              <span class="en">Mortgage Originating System UI</span>
-              <span class="jp">金融業務システム画面UI</span>
-            </h3>
-            <p>
-              <span class="en">Clean dashboard interface and workflow screens designed for iCreate Software.</span>
-              <span class="jp">金融業務ソフトウェア向けに、複雑な業務フローを直感的に操作できるダッシュボードUIをデザイン。</span>
-            </p>
+            <div class="portfolio-cat"><span class="en">Application UI</span><span class="ja">アプリUI設計</span></div>
+            <h3><span class="en">Mortgage Originating System UI</span><span class="ja">金融業務システム画面UI</span></h3>
+            <p><span class="en">Clean dashboard interface and workflow screens designed for iCreate Software.</span><span class="ja">金融業務ソフトウェア向けに、複雑な業務フローを直感的に操作できるダッシュボードUIをデザイン。</span></p>
           </div>
         </article>
 
         <!-- 10 -->
         <article class="portfolio-item" data-category="print">
           <div class="thumb-wrap" onclick="openLightbox(9)">
-            <img src="img/portfolio/02.jpg" alt="Corporate Brochures" />
-            <span class="zoom-tag"><span class="en">Zoom</span><span class="jp">拡大</span></span>
+            <img src="img/portfolio/02.jpg" alt="Corporate Brochures" loading="lazy" />
+            <span class="zoom-pill"><span class="en">Zoom</span><span class="ja">拡大</span></span>
           </div>
           <div class="portfolio-body">
-            <span class="portfolio-cat"><span class="en">Print &amp; Brochures</span><span class="jp">パンフレット制作</span></span>
-            <h3>
-              <span class="en">Enterprise &amp; Product Brochures</span>
-              <span class="jp">企業・製品パンフレット</span>
-            </h3>
-            <p>
-              <span class="en">Multi-fold brochures and corporate collateral created for Fintellix, Kelly OCG, and IBS.</span>
-              <span class="jp">Fintellix、Kelly OCG、IBSなどのグローバル企業向けに、多面折りパンフレットや営業販促ツールを制作。</span>
-            </p>
+            <div class="portfolio-cat"><span class="en">Print &amp; Brochures</span><span class="ja">パンフレット制作</span></div>
+            <h3><span class="en">Enterprise &amp; Product Brochures</span><span class="ja">企業・製品パンフレット</span></h3>
+            <p><span class="en">Multi-fold brochures and corporate collateral created for Fintellix, Kelly OCG, and IBS.</span><span class="ja">Fintellix、Kelly OCG、IBSなどのグローバル企業向けに、多面折りパンフレットや営業販促ツールを制作。</span></p>
           </div>
         </article>
 
         <!-- 11 -->
         <article class="portfolio-item" data-category="print">
           <div class="thumb-wrap" onclick="openLightbox(10)">
-            <img src="img/portfolio/09.jpg" alt="Mitsubishi Lancer Print Ad" />
-            <span class="zoom-tag"><span class="en">Zoom</span><span class="jp">拡大</span></span>
+            <img src="img/portfolio/09.jpg" alt="Mitsubishi Lancer Print Ad" loading="lazy" />
+            <span class="zoom-pill"><span class="en">Zoom</span><span class="ja">拡大</span></span>
           </div>
           <div class="portfolio-body">
-            <span class="portfolio-cat"><span class="en">Print Advertising</span><span class="jp">新聞・雑誌広告</span></span>
-            <h3>
-              <span class="en">Mitsubishi Lancer Campaign</span>
-              <span class="jp">自動車ブランド印刷広告</span>
-            </h3>
-            <p>
-              <span class="en">Full-page commercial press advertisement produced for Zubair Automotive LLC in Oman.</span>
-              <span class="jp">オマーンの正規販売代理店向けに制作した、三菱ランサーの全面商業プレス広告デザイン。</span>
-            </p>
+            <div class="portfolio-cat"><span class="en">Print Advertising</span><span class="ja">新聞・雑誌広告</span></div>
+            <h3><span class="en">Mitsubishi Lancer Campaign</span><span class="ja">自動車ブランド印刷広告</span></h3>
+            <p><span class="en">Full-page commercial press advertisement produced for Zubair Automotive LLC in Oman.</span><span class="ja">オマーンの正規販売代理店向けに制作した、三菱ランサーの全面商業プレス広告デザイン。</span></p>
           </div>
         </article>
 
         <!-- 12 -->
-        <article class="portfolio-item" data-category="digital">
+        <article class="portfolio-item" data-category="web">
           <div class="thumb-wrap" onclick="openLightbox(11)">
-            <img src="img/portfolio/04.jpg" alt="Fintellix Insights Newsletter" />
-            <span class="zoom-tag"><span class="en">Zoom</span><span class="jp">拡大</span></span>
+            <img src="img/portfolio/04.jpg" alt="Fintellix Insights Newsletter" loading="lazy" />
+            <span class="zoom-pill"><span class="en">Zoom</span><span class="ja">拡大</span></span>
           </div>
           <div class="portfolio-body">
-            <span class="portfolio-cat"><span class="en">Digital Campaign</span><span class="jp">デジタル施策</span></span>
-            <h3>
-              <span class="en">Fintellix Insights &amp; Allied Bytes</span>
-              <span class="jp">企業ニュースレター</span>
-            </h3>
-            <p>
-              <span class="en">Modular HTML email newsletters and quarterly executive communications across desktop and mobile.</span>
-              <span class="jp">PC・スマートフォン双方に最適化されたモジュール式HTMLメールマガジンおよび季刊デジタル広報誌。</span>
-            </p>
-          </div>
-        </article>
-
-        <!-- 13 -->
-        <article class="portfolio-item" data-category="print">
-          <div class="thumb-wrap" onclick="openLightbox(12)">
-            <img src="img/portfolio/12.jpg" alt="Event Standees and Exhibition Collateral" />
-            <span class="zoom-tag"><span class="en">Zoom</span><span class="jp">拡大</span></span>
-          </div>
-          <div class="portfolio-body">
-            <span class="portfolio-cat"><span class="en">Event &amp; Large Format</span><span class="jp">展示会・大型装飾</span></span>
-            <h3>
-              <span class="en">Global Conference &amp; Event Standees</span>
-              <span class="jp">国際会議・展示会パネル</span>
-            </h3>
-            <p>
-              <span class="en">Large-format exhibition displays and co-branded event collateral for international summits.</span>
-              <span class="jp">国際カンファレンスや展示会向けの大型バナースタンドおよび共同ブランド販促物のデザイン・入稿制作。</span>
-            </p>
+            <div class="portfolio-cat"><span class="en">Digital Campaign</span><span class="ja">デジタル施策</span></div>
+            <h3><span class="en">Fintellix Insights &amp; Allied Bytes</span><span class="ja">企業ニュースレター</span></h3>
+            <p><span class="en">Modular HTML email newsletters and quarterly executive communications across desktop and mobile.</span><span class="ja">PC・スマートフォン双方に最適化されたモジュール式HTMLメールマガジンおよび季刊デジタル広報誌。</span></p>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 03 / Career Experience -->
+  <!-- 03 / Career Timeline -->
   <section id="experience">
     <div class="container">
-      <span class="eyebrow">
-        <span class="en">03 / Career Experience</span>
-        <span class="jp">03 / 職務経歴</span>
-      </span>
-      <h2>
-        <span class="en">20+ years of design leadership.</span>
-        <span class="jp">20年以上のデザイン統括経験</span>
+      <div class="section-eyebrow">
+        <span class="en">03 / Career Timeline</span>
+        <span class="ja">03 / 職務経歴</span>
+      </div>
+      <h2 class="section-title">
+        <span class="en">20+ years across enterprise, agency &amp; international teams.</span>
+        <span class="ja">グローバル企業・広告代理店での20年以上の実績</span>
       </h2>
-      <p class="lead">
-        <span class="en">B.Sc. in Visual Communication (Bharathiar University) • Experienced across India, Oman, and global delivery teams.</span>
-        <span class="jp">バーラティアル大学 ビジュアルコミュニケーション学士号取得。インド・オマーンおよびグローバルチームでの豊富な実務経験。</span>
-      </p>
 
       <div class="timeline">
-        <div class="exp-item">
-          <span class="exp-period"><span class="en">2016 – Present</span><span class="jp">2016 – 現在</span></span>
-          <h3><span class="en">Manager – Graphic Design</span><span class="jp">グラフィックデザイン・マネージャー</span></h3>
-          <div class="exp-org"><span class="en">Tech Mahindra Ltd. • Bengaluru, India</span><span class="jp">テック・マヒンドラ（インド・バンガロール）</span></div>
-          <p>
-            <span class="en">Direct visual communication, brand governance, executive presentations, and strategic partner campaigns from initial concept through final delivery.</span>
-            <span class="jp">ビジュアルコミュニケーション、ブランドガバナンス、経営層向けプレゼン資料、戦略的パートナー施策の制作を企画から納品まで一貫して統括。</span>
-          </p>
+        <div class="timeline-item">
+          <div class="timeline-period">
+            <span class="en">2016 – Present</span>
+            <span class="ja">2016年 – 現在</span>
+          </div>
+          <div class="timeline-content">
+            <h3>
+              <span class="en">Creative Design Manager</span>
+              <span class="ja">クリエイティブ・デザインマネージャー</span>
+            </h3>
+            <div class="timeline-org">
+              <span class="en">Global IT &amp; Digital Transformation Enterprise &bull; Bengaluru, India</span>
+              <span class="ja">大手グローバルIT・デジタル変革企業（インド・バンガロール）</span>
+            </div>
+            <p>
+              <span class="en">Leading visual identity launches, global summit branding, C-suite keynote presentations, and multi-channel marketing campaigns for international enterprise accounts.</span>
+              <span class="ja">新規ブランドの立ち上げ、国際カンファレンスのブランディング、経営層向けキーノートプレゼン資料、およびグローバル企業向けマルチチャネル施策のデザイン統括を担当。</span>
+            </p>
+          </div>
         </div>
 
-        <div class="exp-item">
-          <span class="exp-period">2011 – 2016</span>
-          <h3><span class="en">Manager – Graphics</span><span class="jp">グラフィックス・マネージャー</span></h3>
-          <div class="exp-org"><span class="en">Fintellix Solutions • Bengaluru, India</span><span class="jp">フィンテリックス・ソリューションズ</span></div>
-          <p>
-            <span class="en">Directed brand identity, infographics, and corporate marketing collateral for enterprise financial analytics products.</span>
-            <span class="jp">金融データ分析製品のブランドアイデンティティ構築、インフォグラフィック制作、企業向けマーケティング資料のディレクションを担当。</span>
-          </p>
+        <div class="timeline-item">
+          <div class="timeline-period">
+            <span class="en">2010 – 2016</span>
+            <span class="ja">2010年 – 2016年</span>
+          </div>
+          <div class="timeline-content">
+            <h3>
+              <span class="en">Senior Visual &amp; UI Designer</span>
+              <span class="ja">シニア・ビジュアル＆UIデザイナー</span>
+            </h3>
+            <div class="timeline-org">
+              <span class="en">Enterprise Software &amp; FinTech Solutions &bull; Bengaluru, India</span>
+              <span class="ja">エンタープライズ・金融ソフトウェア企業（インド・バンガロール）</span>
+            </div>
+            <p>
+              <span class="en">Designed enterprise web applications, financial dashboards, corporate brochures, responsive HTML newsletters, and international trade-show collateral.</span>
+              <span class="ja">企業向けWebアプリケーションや金融ダッシュボードのUI設計、コーポレートパンフレット、レスポンシブHTMLニュースレター、国際展示会用ビジュアルを制作。</span>
+            </p>
+          </div>
         </div>
 
-        <div class="exp-item">
-          <span class="exp-period">2007 – 2011</span>
-          <h3><span class="en">Senior Visualiser</span><span class="jp">シニア・ビジュアライザー</span></h3>
-          <div class="exp-org"><span class="en">Allied Worldwide • Bengaluru, India</span><span class="jp">アライド・ワールドワイド</span></div>
-          <p>
-            <span class="en">Designed web interfaces, email campaigns, presentations, and brand development initiatives for global clients.</span>
-            <span class="jp">英国およびグローバル顧客向けに、Webインターフェース、メールキャンペーン、プレゼン資料、ブランド開発のデザインを担当。</span>
-          </p>
+        <div class="timeline-item">
+          <div class="timeline-period">
+            <span class="en">2007 – 2010</span>
+            <span class="ja">2007年 – 2010年</span>
+          </div>
+          <div class="timeline-content">
+            <h3>
+              <span class="en">Senior Graphic Designer</span>
+              <span class="ja">シニア・グラフィックデザイナー</span>
+            </h3>
+            <div class="timeline-org">
+              <span class="en">Advertising &amp; Brand Communications Agency &bull; Muscat, Oman</span>
+              <span class="ja">総合広告・ブランドコミュニケーション代理店（オマーン・マスカット）</span>
+            </div>
+            <p>
+              <span class="en">Conceptualized and executed print press campaigns, automotive advertising, brand identities, and bilingual marketing collateral across the Middle East.</span>
+              <span class="ja">中東市場における自動車ブランドの新聞・雑誌広告、企業アイデンティティ開発、2言語対応の商業プロモーション制作を企画・統括。</span>
+            </p>
+          </div>
         </div>
 
-        <div class="exp-item">
-          <span class="exp-period">2004 – 2007</span>
-          <h3><span class="en">Independent Design Consultant</span><span class="jp">フリーランス・シニアデザイナー</span></h3>
-          <div class="exp-org"><span class="en">Bengaluru, India</span><span class="jp">インド・バンガロール</span></div>
-          <p>
-            <span class="en">Delivered brand identity, print collateral, and publication layouts for corporate and international clients.</span>
-            <span class="jp">国内外の法人・商業クライアント向けに、ブランドアイデンティティ、印刷販促物、出版レイアウト制作を提供。</span>
-          </p>
-        </div>
-
-        <div class="exp-item">
-          <span class="exp-period">1999 – 2004</span>
-          <h3><span class="en">Senior Graphic Designer</span><span class="jp">シニア・グラフィックデザイナー</span></h3>
-          <div class="exp-org"><span class="en">Al Zahra Printing Press LLC • Muscat, Oman</span><span class="jp">アル・ザフラ・プリンティング・プレス（オマーン・マスカット）</span></div>
-          <p>
-            <span class="en">Created print advertisements, magazines, packaging, and end-to-end digital pre-press production.</span>
-            <span class="jp">中東地域のブランド向けに、商業広告、雑誌、パッケージデザインおよびデジタルプリプレス・印刷品質管理を一貫して担当。</span>
-          </p>
-        </div>
-
-        <div class="exp-item">
-          <span class="exp-period">1995 – 1999</span>
-          <h3><span class="en">Graphic Designer</span><span class="jp">グラフィックデザイナー</span></h3>
-          <div class="exp-org"><span class="en">Everest Dentsu Advertising • Bengaluru, India</span><span class="jp">エベレスト電通広告（インド・バンガロール）</span></div>
-          <p>
-            <span class="en">Developed print ads, branding, direct mail, billboards, and retail POP displays within a global agency network.</span>
-            <span class="jp">大手広告代理店ネットワークにて、印刷広告、ブランディング、DM、屋外広告、店頭POP販促物の企画・デザインを担当。</span>
-          </p>
+        <div class="timeline-item">
+          <div class="timeline-period">
+            <span class="en">2004 – 2007</span>
+            <span class="ja">2004年 – 2007年</span>
+          </div>
+          <div class="timeline-content">
+            <h3>
+              <span class="en">Graphic &amp; DTP Designer</span>
+              <span class="ja">グラフィック＆DTPデザイナー</span>
+            </h3>
+            <div class="timeline-org">
+              <span class="en">Commercial Design &amp; Print Studios &bull; India</span>
+              <span class="ja">商業デザイン・印刷制作スタジオ（インド）</span>
+            </div>
+            <p>
+              <span class="en">Produced corporate stationery, packaging layouts, multi-page editorial publications, and press-ready offset print artwork.</span>
+              <span class="ja">企業ステーショナリー、パッケージデザイン、ページ物のエディトリアルレイアウト、およびオフセット印刷用の高精度な入稿データ制作に従事。</span>
+            </p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 04 / Get In Touch -->
+  <!-- 04 / Contact -->
   <section id="contact">
     <div class="container">
-      <span class="eyebrow">
-        <span class="en">04 / Get In Touch</span>
-        <span class="jp">04 / ご連絡・ご相談</span>
-      </span>
-      <h2>
-        <span class="en">Let's create something distinct.</span>
-        <span class="jp">お問い合わせ</span>
+      <div class="section-eyebrow">
+        <span class="en">04 / Contact</span>
+        <span class="ja">04 / お問い合わせ</span>
+      </div>
+      <h2 class="section-title">
+        <span class="en">Let's discuss your project or opportunity.</span>
+        <span class="ja">プロジェクト・採用に関するご相談</span>
       </h2>
-      <p class="lead">
-        <span class="en">Have a creative leadership role, brand project, or design inquiry? Send a direct message using the form and I will respond promptly.</span>
-        <span class="jp">クリエイティブ統括職やブランドデザインに関するご相談は、こちらのフォームよりお気軽にお問い合わせください。</span>
-      </p>
 
       <div class="contact-grid">
-        <div class="contact-meta">
-          <div>
-            <strong><span class="en">Location:</span><span class="jp">所在地：</span></strong>
-            <span class="en">Bengaluru, Karnataka, India</span>
-            <span class="jp">インド・カルナータカ州バンガロール</span>
+        <div class="contact-info">
+          <div class="info-block">
+            <div class="info-label">
+              <span class="en">Base Location</span>
+              <span class="ja">現在の拠点</span>
+            </div>
+            <div class="info-value">
+              <span class="en">Bengaluru, India (Open to Japan &amp; Global Opportunities)</span>
+              <span class="ja">インド・バンガロール（日本およびグローバル案件・採用に対応可能）</span>
+            </div>
           </div>
-          <div>
-            <strong>LinkedIn:</strong>
-            <a href="https://www.linkedin.com/in/tvnarayanan" target="_blank" rel="noopener noreferrer" class="contact-link">
-              linkedin.com/in/tvnarayanan ↗
-            </a>
+
+          <div class="info-block">
+            <div class="info-label">
+              <span class="en">Core Expertise</span>
+              <span class="ja">主な対応領域</span>
+            </div>
+            <div class="info-value">
+              <span class="en">Brand Identity &bull; Executive Decks &bull; Campaign Design &bull; UI / Web &bull; Print</span>
+              <span class="ja">ブランディング・経営プレゼン資料・広告キャンペーン・UI/Web・印刷制作</span>
+            </div>
+          </div>
+
+          <div class="info-block">
+            <div class="info-label">
+              <span class="en">Languages</span>
+              <span class="ja">対応言語</span>
+            </div>
+            <div class="info-value">
+              <span class="en">English (Fluent) &bull; Japanese (Portfolio Localized / Translation-Assisted)</span>
+              <span class="ja">英語（ビジネス流暢）・日本語（ポートフォリオ日本語対応・翻訳ツール活用可）</span>
+            </div>
           </div>
         </div>
 
-        <form class="contact-form" onsubmit="handleFormSubmit(event)">
+        <form class="contact-form" id="contact-form">
+          <input type="hidden" name="access_key" value="195beac0-c740-471c-805f-e0b9d85f6b9d" />
+          <input type="checkbox" name="botcheck" style="display: none;" />
+
           <div class="form-group">
-            <label for="name"><span class="en">Your Name</span><span class="jp">お名前</span></label>
-            <input type="text" id="name" required />
+            <label for="name">
+              <span class="en">Name</span>
+              <span class="ja">お名前</span>
+            </label>
+            <input type="text" id="name" name="name" class="form-control" required />
           </div>
+
           <div class="form-group">
-            <label for="email"><span class="en">Work Email</span><span class="jp">メールアドレス</span></label>
-            <input type="email" id="email" required />
+            <label for="email">
+              <span class="en">Email</span>
+              <span class="ja">メールアドレス</span>
+            </label>
+            <input type="email" id="email" name="email" class="form-control" required />
           </div>
+
           <div class="form-group">
-            <label for="message"><span class="en">Message</span><span class="jp">メッセージ内容</span></label>
-            <textarea id="message" rows="4" required></textarea>
+            <label for="subject">
+              <span class="en">Subject</span>
+              <span class="ja">件名</span>
+            </label>
+            <input type="text" id="subject" name="subject" class="form-control" required />
           </div>
-          <button type="submit" class="btn btn-primary">
-            <span class="en">Send Message</span><span class="jp">送信する</span>
+
+          <div class="form-group">
+            <label for="message">
+              <span class="en">Message</span>
+              <span class="ja">お問い合わせ内容</span>
+            </label>
+            <textarea id="message" name="message" class="form-control" required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="submit-btn">
+            <span class="en">Send Message</span>
+            <span class="ja">送信する</span>
           </button>
-          <p id="form-success" class="form-success hidden">
-            <span class="en">Thank you! Your message has been sent.</span>
-            <span class="jp">送信が完了しました。ありがとうございます。</span>
-          </p>
+
+          <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
         </form>
       </div>
     </div>
@@ -1306,87 +1345,194 @@
   <!-- Footer -->
   <footer>
     <div class="container">
-      © Narayanan Namboodiri • <span class="en">Private Portfolio</span><span class="jp">プライベートポートフォリオ</span>
+      &copy; Narayanan Namboodiri &bull;
+      <span class="en">Private Portfolio</span>
+      <span class="ja">プライベートポートフォリオ</span>
     </div>
   </footer>
 
-  <!-- Lightbox -->
-  <div id="lightbox" class="lightbox hidden" onclick="if(event.target===this) closeLightbox()">
-    <button class="lb-btn lb-close" onclick="closeLightbox()">×</button>
-    <button class="lb-btn lb-prev" onclick="changeSlide(-1)">❮</button>
-    <img id="lightbox-img" src="" alt="Portfolio Preview" />
-    <button class="lb-btn lb-next" onclick="changeSlide(1)">❯</button>
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Portfolio Preview">
+    <button type="button" class="lightbox-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" onclick="changeSlide(-1)" aria-label="Previous">&#10094;</button>
+    <div class="lightbox-inner" id="lightbox-inner">
+      <img src="" alt="Portfolio Preview" class="lightbox-img" id="lightbox-img" />
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+    <button type="button" class="lightbox-nav lightbox-next" onclick="changeSlide(1)" aria-label="Next">&#10095;</button>
   </div>
 
   <script>
-    function setLang(lang) {
+    // Language Switcher
+    function setLanguage(lang) {
       document.body.className = 'lang-' + lang;
       document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-      document.getElementById('btn-jp').classList.toggle('active', lang === 'jp');
+      document.getElementById('btn-ja').classList.toggle('active', lang === 'ja');
+      document.documentElement.lang = lang;
     }
 
-    function filterWork(category, btn) {
-      document.querySelectorAll('.filter-btn').forEach(function(b) {
-        b.classList.remove('active');
-      });
-      btn.classList.add('active');
+    // Automatic Japan Timezone (JST / Asia/Tokyo) Detection + URL Parameter Override
+    (function initLanguage() {
+      const params = new URLSearchParams(window.location.search);
+      const langParam = params.get('lang');
+      if (langParam === 'ja' || langParam === 'en') {
+        setLanguage(langParam);
+        return;
+      }
 
-      document.querySelectorAll('.portfolio-item').forEach(function(item) {
-        if (category === 'all' || item.getAttribute('data-category') === category) {
-          item.classList.remove('hidden');
-        } else {
-          item.classList.add('hidden');
+      try {
+        const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        const offsetMinutes = new Date().getTimezoneOffset(); // JST (UTC+9) is -540
+        if (timeZone === 'Asia/Tokyo' || timeZone === 'Japan' || offsetMinutes === -540) {
+          setLanguage('ja');
+          return;
         }
-      });
-    }
+      } catch (e) {
+        // Fallback to English if Intl is unavailable
+      }
 
-    var galleryImages = [
-      'img/portfolio/13.jpg',
-      'img/portfolio/14.jpg',
-      'img/portfolio/15.jpg',
-      'img/portfolio/16.jpg',
-      'img/portfolio/17.jpg',
-      'img/portfolio/06.jpg',
-      'img/portfolio/01.jpg',
-      'img/portfolio/11.jpg',
-      'img/portfolio/08.jpg',
-      'img/portfolio/02.jpg',
-      'img/portfolio/09.jpg',
-      'img/portfolio/04.jpg',
-      'img/portfolio/12.jpg'
-    ];
-    var currentSlide = 0;
+      setLanguage('en');
+    })();
+
+    // Portfolio Category Filter
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+
+        portfolioItems.forEach((item) => {
+          const cat = item.getAttribute('data-category');
+          if (filter === 'all' || cat === filter) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Lightbox Gallery with Keyboard & Touch Swipe Support
+    const slides = Array.from(portfolioItems).map((item) => {
+      const img = item.querySelector('img');
+      const titleEn = item.querySelector('h3 .en').textContent;
+      const titleJa = item.querySelector('h3 .ja').textContent;
+      return {
+        src: img.getAttribute('src'),
+        titleEn,
+        titleJa
+      };
+    });
+
+    let currentSlide = 0;
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+
+    function updateLightbox() {
+      const slide = slides[currentSlide];
+      const isJa = document.body.classList.contains('lang-ja');
+      lightboxImg.src = slide.src;
+      lightboxImg.alt = isJa ? slide.titleJa : slide.titleEn;
+      lightboxCaption.textContent = (isJa ? slide.titleJa : slide.titleEn) + ' (' + (currentSlide + 1) + ' / ' + slides.length + ')';
+    }
 
     function openLightbox(index) {
       currentSlide = index;
-      document.getElementById('lightbox-img').src = galleryImages[currentSlide];
-      document.getElementById('lightbox').classList.remove('hidden');
+      updateLightbox();
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
     }
 
     function closeLightbox() {
-      document.getElementById('lightbox').classList.add('hidden');
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
     }
 
     function changeSlide(step) {
-      currentSlide = (currentSlide + step + galleryImages.length) % galleryImages.length;
-      document.getElementById('lightbox-img').src = galleryImages[currentSlide];
+      currentSlide = (currentSlide + step + slides.length) % slides.length;
+      updateLightbox();
     }
 
-    document.addEventListener('keydown', function(e) {
-      if (document.getElementById('lightbox').classList.contains('hidden')) return;
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
       if (e.key === 'Escape') closeLightbox();
       if (e.key === 'ArrowLeft') changeSlide(-1);
       if (e.key === 'ArrowRight') changeSlide(1);
     });
 
-    function handleFormSubmit(e) {
+    // Touch swipe for Lightbox
+    let touchStartX = 0;
+    let touchEndX = 0;
+    const lightboxInner = document.getElementById('lightbox-inner');
+
+    lightboxInner.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    lightboxInner.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      const diff = touchEndX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        if (diff > 0) {
+          changeSlide(-1);
+        } else {
+          changeSlide(1);
+        }
+      }
+    }, { passive: true });
+
+    // Web3Forms AJAX Submission
+    const contactForm = document.getElementById('contact-form');
+    const formStatus = document.getElementById('form-status');
+    const submitBtn = document.getElementById('submit-btn');
+
+    contactForm.addEventListener('submit', async function (e) {
       e.preventDefault();
-      document.getElementById('form-success').classList.remove('hidden');
-      e.target.reset();
-    }
+      const isJa = document.body.classList.contains('lang-ja');
+      submitBtn.disabled = true;
+      formStatus.className = 'form-status';
+      formStatus.style.display = 'none';
 
-    
+      const formData = new FormData(contactForm);
 
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData
+        });
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+          formStatus.textContent = isJa
+            ? '送信が完了しました。ありがとうございます。'
+            : 'Thank you! Your message has been sent.';
+          formStatus.className = 'form-status success';
+          contactForm.reset();
+        } else {
+          formStatus.textContent = isJa
+            ? '送信中にエラーが発生しました。時間をおいて再度お試しください。'
+            : (result.message || 'Something went wrong. Please try again.');
+          formStatus.className = 'form-status error';
+        }
+      } catch (err) {
+        formStatus.textContent = isJa
+          ? 'ネットワークエラーが発生しました。接続をご確認のうえ再度お試しください。'
+          : 'Network error. Please check your connection and try again.';
+        formStatus.className = 'form-status error';
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
   </script>
 </body>
 </html>
