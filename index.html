@@ -7,25 +7,27 @@
   <meta name="googlebot" content="noindex, nofollow" />
   <meta name="bingbot" content="noindex, nofollow" />
   <title>Narayanan Namboodiri | Senior Graphic &amp; Visual Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-page: #0a0c10;
-      --bg-surface: #131720;
-      --bg-subtle: #191f2c;
+      --bg-page: #0a0b10;
+      --bg-surface: #12151f;
+      --bg-subtle: #191f2f;
       --text-primary: #ffffff;
-      --text-secondary: #9ca3af;
-      --text-muted: #6b7280;
-      --accent: #f59e0b;
+      --text-secondary: #a1a8b8;
+      --text-muted: #788094;
+      --accent: #f49d0f;
       --accent-hover: #fbbf24;
-      --accent-soft: rgba(245, 158, 11, 0.12);
-      --accent-border: rgba(245, 158, 11, 0.32);
-      --border: #1e2433;
-      --border-strong: #2d3548;
+      --accent-soft: rgba(244, 157, 15, 0.12);
+      --border: #1e2436;
+      --border-strong: #2d364f;
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
       --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
-      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.45);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
       --transition: 0.2s ease;
     }
 
@@ -42,14 +44,13 @@
     body {
       background-color: var(--bg-page);
       color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
 
     h1, h2, h3, .brand {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
     }
 
     a {
@@ -75,8 +76,8 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(10, 12, 16, 0.88);
-      backdrop-filter: blur(12px);
+      background: rgba(10, 11, 16, 0.92);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -95,7 +96,7 @@
       font-weight: 800;
       font-size: 1rem;
       letter-spacing: 0.08em;
-      color: #ffffff;
+      color: var(--text-primary);
     }
 
     .nav-links {
@@ -118,8 +119,8 @@
 
     .lang-switch {
       display: inline-flex;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
       border-radius: 999px;
       padding: 3px;
     }
@@ -129,20 +130,17 @@
       border: none;
       color: var(--text-secondary);
       font-size: 0.8rem;
-      font-weight: 700;
-      padding: 0.3rem 0.85rem;
+      font-weight: 600;
+      padding: 0.3rem 0.8rem;
       border-radius: 999px;
       cursor: pointer;
       transition: all var(--transition);
     }
 
-    .lang-btn:hover {
-      color: #ffffff;
-    }
-
     .lang-btn.active {
       background: var(--accent);
-      color: #0a0c10;
+      color: #0a0b10;
+      font-weight: 700;
     }
 
     /* Container & Sections */
@@ -170,7 +168,7 @@
       font-size: clamp(1.75rem, 3vw, 2.35rem);
       font-weight: 800;
       line-height: 1.25;
-      color: #ffffff;
+      color: var(--text-primary);
       margin-bottom: 0.9rem;
     }
 
@@ -184,19 +182,19 @@
     /* Hero */
     .hero {
       padding: 5.5rem 0 5rem;
-      background: radial-gradient(circle at 15% 20%, rgba(245, 158, 11, 0.08), transparent 48%);
     }
 
     .hero-badge {
       display: inline-block;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
+      background: transparent;
+      border: none;
       color: var(--accent);
       font-size: 0.84rem;
-      font-weight: 600;
-      padding: 0.4rem 0.95rem;
-      border-radius: 999px;
-      margin-bottom: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0;
+      margin-bottom: 1.2rem;
     }
 
     .hero h1 {
@@ -204,7 +202,7 @@
       font-weight: 800;
       line-height: 1.15;
       letter-spacing: -0.02em;
-      color: #ffffff;
+      color: var(--text-primary);
       margin-bottom: 1.2rem;
       max-width: 800px;
     }
@@ -237,7 +235,7 @@
 
     .btn-primary {
       background: var(--accent);
-      color: #0a0c10;
+      color: #0a0b10;
     }
 
     .btn-primary:hover {
@@ -245,22 +243,15 @@
       transform: translateY(-1px);
     }
 
-    .btn-primary:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-      transform: none;
-    }
-
     .btn-outline {
-      background: var(--bg-surface);
+      background: var(--bg-subtle);
       border-color: var(--border-strong);
-      color: #ffffff;
+      color: var(--text-primary);
     }
 
     .btn-outline:hover {
-      background: var(--bg-subtle);
+      background: #22293d;
       border-color: var(--accent);
-      color: var(--accent);
     }
 
     /* Capabilities Grid */
@@ -280,7 +271,7 @@
     }
 
     .card:hover {
-      border-color: var(--accent-border);
+      border-color: var(--border-strong);
       box-shadow: var(--shadow-md);
       transform: translateY(-2px);
     }
@@ -288,7 +279,7 @@
     .card h3 {
       font-size: 1.16rem;
       margin-bottom: 0.7rem;
-      color: #ffffff;
+      color: var(--text-primary);
     }
 
     .card p {
@@ -319,7 +310,7 @@
 
     .tool-group h4 {
       font-size: 0.98rem;
-      color: #ffffff;
+      color: var(--text-primary);
       margin-bottom: 1rem;
       padding-bottom: 0.6rem;
       border-bottom: 1px solid var(--border);
@@ -348,8 +339,8 @@
       width: 28px;
       height: 28px;
       border-radius: 6px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
       color: var(--accent);
       font-size: 0.73rem;
       font-weight: 700;
@@ -366,7 +357,7 @@
 
     .filter-btn {
       background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border);
       color: var(--text-secondary);
       padding: 0.52rem 1.05rem;
       border-radius: 999px;
@@ -377,15 +368,15 @@
     }
 
     .filter-btn:hover {
-      color: #ffffff;
-      border-color: var(--accent);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
       background: var(--bg-subtle);
     }
 
     .filter-btn.active {
       background: var(--accent);
       border-color: var(--accent);
-      color: #0a0c10;
+      color: #0a0b10;
       font-weight: 700;
     }
 
@@ -413,12 +404,12 @@
     .portfolio-item:hover {
       transform: translateY(-3px);
       box-shadow: var(--shadow-md);
-      border-color: var(--accent-border);
+      border-color: var(--border-strong);
     }
 
     .thumb-wrap {
       position: relative;
-      background: #0b0d12;
+      background: var(--bg-subtle);
       aspect-ratio: 16 / 10;
       overflow: hidden;
       cursor: pointer;
@@ -443,11 +434,11 @@
       position: absolute;
       bottom: 0.75rem;
       right: 0.75rem;
-      background: rgba(11, 13, 18, 0.88);
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
+      background: rgba(10, 11, 16, 0.88);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
       font-size: 0.76rem;
-      font-weight: 700;
+      font-weight: 600;
       padding: 0.28rem 0.68rem;
       border-radius: 6px;
       pointer-events: none;
@@ -474,7 +465,7 @@
       font-size: 1.1rem;
       margin-bottom: 0.55rem;
       line-height: 1.35;
-      color: #ffffff;
+      color: var(--text-primary);
     }
 
     .portfolio-body p {
@@ -496,7 +487,7 @@
       padding: 1.75rem;
       box-shadow: var(--shadow-sm);
       display: grid;
-      grid-template-columns: 185px 1fr;
+      grid-template-columns: 180px 1fr;
       gap: 1.5rem;
     }
 
@@ -516,13 +507,13 @@
     .timeline-content h3 {
       font-size: 1.15rem;
       margin-bottom: 0.2rem;
-      color: #ffffff;
+      color: var(--text-primary);
     }
 
     .timeline-org {
       font-size: 0.9rem;
       font-weight: 600;
-      color: #d1d5db;
+      color: var(--text-muted);
       margin-bottom: 0.7rem;
     }
 
@@ -565,14 +556,14 @@
       font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--accent);
+      color: var(--text-muted);
       font-weight: 700;
       margin-bottom: 0.3rem;
     }
 
     .info-value {
       font-size: 0.98rem;
-      color: #ffffff;
+      color: var(--text-primary);
       font-weight: 500;
     }
 
@@ -601,29 +592,25 @@
       font-size: 0.88rem;
       font-weight: 600;
       margin-bottom: 0.42rem;
-      color: #ffffff;
+      color: var(--text-primary);
     }
 
     .form-control {
       width: 100%;
-      background: #0b0d12;
+      background: var(--bg-page);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
       padding: 0.78rem 0.95rem;
-      color: #ffffff;
+      color: var(--text-primary);
       font-size: 0.95rem;
       font-family: inherit;
       transition: border-color var(--transition), background var(--transition);
     }
 
-    .form-control::placeholder {
-      color: var(--text-muted);
-    }
-
     .form-control:focus {
       outline: none;
       border-color: var(--accent);
-      background: #0f131b;
+      background: var(--bg-subtle);
     }
 
     textarea.form-control {
@@ -667,7 +654,7 @@
       position: fixed;
       inset: 0;
       z-index: 999;
-      background: rgba(10, 12, 16, 0.94);
+      background: rgba(6, 7, 11, 0.94);
       display: none;
       align-items: center;
       justify-content: center;
@@ -693,8 +680,7 @@
       max-width: 100%;
       object-fit: contain;
       border-radius: var(--radius-sm);
-      background: #131720;
-      border: 1px solid var(--border-strong);
+      background: #ffffff;
     }
 
     .lightbox-caption {
@@ -709,9 +695,9 @@
       position: fixed;
       top: 1.25rem;
       right: 1.5rem;
-      background: var(--bg-surface);
+      background: var(--bg-subtle);
       border: 1px solid var(--border-strong);
-      color: #ffffff;
+      color: var(--text-primary);
       width: 42px;
       height: 42px;
       border-radius: 50%;
@@ -720,16 +706,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all var(--transition);
     }
 
     .lightbox-nav {
       position: fixed;
       top: 50%;
       transform: translateY(-50%);
-      background: var(--bg-surface);
+      background: var(--bg-subtle);
       border: 1px solid var(--border-strong);
-      color: #ffffff;
+      color: var(--text-primary);
       width: 46px;
       height: 46px;
       border-radius: 50%;
@@ -738,14 +723,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background var(--transition), color var(--transition), border-color var(--transition);
+      transition: background var(--transition), color var(--transition);
     }
 
     .lightbox-nav:hover,
     .lightbox-close:hover {
       background: var(--accent);
       border-color: var(--accent);
-      color: #0a0c10;
+      color: #0a0b10;
     }
 
     .lightbox-prev {
@@ -925,7 +910,7 @@
             </h4>
             <ul class="tool-list">
               <li class="tool-item"><span class="tool-badge">AI</span> Adobe Firefly</li>
-              <li class="tool-item"><span class="tool-badge">Co</span> Microsoft Copilot</li>
+              <li class="tool-item"><span class="tool-badge">Mj</span> Midjourney</li>
               <li class="tool-item"><span class="tool-badge">AI</span> ChatGPT / Gemini</li>
               <li class="tool-item"><span class="tool-badge">VI</span> Visual Ideation</li>
             </ul>
@@ -966,8 +951,8 @@
 
       <div class="filter-bar" role="tablist">
         <button type="button" class="filter-btn active" data-filter="all">
-          <span class="en">All Work (12)</span>
-          <span class="ja">すべて (12)</span>
+          <span class="en">All Work (13)</span>
+          <span class="ja">すべて (13)</span>
         </button>
         <button type="button" class="filter-btn" data-filter="branding">
           <span class="en">Branding &amp; Identity</span>
@@ -1143,103 +1128,147 @@
             <p><span class="en">Modular HTML email newsletters and quarterly executive communications across desktop and mobile.</span><span class="ja">PC・スマートフォン双方に最適化されたモジュール式HTMLメールマガジンおよび季刊デジタル広報誌。</span></p>
           </div>
         </article>
+
+        <!-- 13 -->
+        <article class="portfolio-item" data-category="print">
+          <div class="thumb-wrap" onclick="openLightbox(12)">
+            <img src="img/portfolio/12.jpg" alt="Event Standees and Exhibition Collateral" loading="lazy" />
+            <span class="zoom-pill"><span class="en">Zoom</span><span class="ja">拡大</span></span>
+          </div>
+          <div class="portfolio-body">
+            <div class="portfolio-cat"><span class="en">Event &amp; Large Format</span><span class="ja">展示会・大型装飾</span></div>
+            <h3><span class="en">Global Conference &amp; Event Standees</span><span class="ja">国際会議・展示会パネル</span></h3>
+            <p><span class="en">Large-format exhibition displays and co-branded event collateral for international summits.</span><span class="ja">国際カンファレンスや展示会向けの大型バナースタンドおよび共同ブランド販促物のデザイン・入稿制作。</span></p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- 03 / Career Timeline -->
+  <!-- 03 / Career Experience -->
   <section id="experience">
     <div class="container">
       <div class="section-eyebrow">
-        <span class="en">03 / Career Timeline</span>
+        <span class="en">03 / Career Experience</span>
         <span class="ja">03 / 職務経歴</span>
       </div>
       <h2 class="section-title">
-        <span class="en">20+ years across enterprise, agency &amp; international teams.</span>
-        <span class="ja">グローバル企業・広告代理店での20年以上の実績</span>
+        <span class="en">20+ years of design leadership.</span>
+        <span class="ja">20年以上のデザイン統括経験</span>
       </h2>
+      <p class="section-subtitle">
+        <span class="en">B.Sc. in Visual Communication (Bharathiar University) &bull; Experienced across India, Oman, and global delivery teams.</span>
+        <span class="ja">バーラティアル大学 ビジュアルコミュニケーション学士号取得。インド・オマーンおよびグローバルチームでの豊富な実務経験。</span>
+      </p>
 
       <div class="timeline">
         <div class="timeline-item">
           <div class="timeline-period">
             <span class="en">2016 – Present</span>
-            <span class="ja">2016年 – 現在</span>
+            <span class="ja">2016 – 現在</span>
           </div>
           <div class="timeline-content">
             <h3>
-              <span class="en">Creative Design Manager</span>
-              <span class="ja">クリエイティブ・デザインマネージャー</span>
+              <span class="en">Manager – Graphic Design</span>
+              <span class="ja">グラフィックデザイン・マネージャー</span>
             </h3>
             <div class="timeline-org">
-              <span class="en">Global IT &amp; Digital Transformation Enterprise &bull; Bengaluru, India</span>
-              <span class="ja">大手グローバルIT・デジタル変革企業（インド・バンガロール）</span>
+              <span class="en">Tech Mahindra Ltd. &bull; Bengaluru, India</span>
+              <span class="ja">テック・マヒンドラ（インド・バンガロール）</span>
             </div>
             <p>
-              <span class="en">Leading visual identity launches, global summit branding, C-suite keynote presentations, and multi-channel marketing campaigns for international enterprise accounts.</span>
-              <span class="ja">新規ブランドの立ち上げ、国際カンファレンスのブランディング、経営層向けキーノートプレゼン資料、およびグローバル企業向けマルチチャネル施策のデザイン統括を担当。</span>
+              <span class="en">Direct visual communication, brand governance, executive presentations, and strategic partner campaigns from initial concept through final delivery.</span>
+              <span class="ja">ビジュアルコミュニケーション、ブランドガバナンス、経営層向けプレゼン資料、戦略的パートナー施策の制作を企画から納品まで一貫して統括。</span>
             </p>
           </div>
         </div>
 
         <div class="timeline-item">
-          <div class="timeline-period">
-            <span class="en">2010 – 2016</span>
-            <span class="ja">2010年 – 2016年</span>
-          </div>
+          <div class="timeline-period">2011 – 2016</div>
           <div class="timeline-content">
             <h3>
-              <span class="en">Senior Visual &amp; UI Designer</span>
-              <span class="ja">シニア・ビジュアル＆UIデザイナー</span>
+              <span class="en">Manager – Graphics</span>
+              <span class="ja">グラフィックス・マネージャー</span>
             </h3>
             <div class="timeline-org">
-              <span class="en">Enterprise Software &amp; FinTech Solutions &bull; Bengaluru, India</span>
-              <span class="ja">エンタープライズ・金融ソフトウェア企業（インド・バンガロール）</span>
+              <span class="en">Fintellix Solutions &bull; Bengaluru, India</span>
+              <span class="ja">フィンテリックス・ソリューションズ</span>
             </div>
             <p>
-              <span class="en">Designed enterprise web applications, financial dashboards, corporate brochures, responsive HTML newsletters, and international trade-show collateral.</span>
-              <span class="ja">企業向けWebアプリケーションや金融ダッシュボードのUI設計、コーポレートパンフレット、レスポンシブHTMLニュースレター、国際展示会用ビジュアルを制作。</span>
+              <span class="en">Directed brand identity, infographics, and corporate marketing collateral for enterprise financial analytics products.</span>
+              <span class="ja">金融データ分析製品のブランドアイデンティティ構築、インフォグラフィック制作、企業向けマーケティング資料のディレクションを担当。</span>
             </p>
           </div>
         </div>
 
         <div class="timeline-item">
-          <div class="timeline-period">
-            <span class="en">2007 – 2010</span>
-            <span class="ja">2007年 – 2010年</span>
+          <div class="timeline-period">2007 – 2011</div>
+          <div class="timeline-content">
+            <h3>
+              <span class="en">Senior Visualiser</span>
+              <span class="ja">シニア・ビジュアライザー</span>
+            </h3>
+            <div class="timeline-org">
+              <span class="en">Allied Worldwide &bull; Bengaluru, India</span>
+              <span class="ja">アライド・ワールドワイド</span>
+            </div>
+            <p>
+              <span class="en">Designed web interfaces, email campaigns, presentations, and brand development initiatives for global clients.</span>
+              <span class="ja">英国およびグローバル顧客向けに、Webインターフェース、メールキャンペーン、プレゼン資料、ブランド開発のデザインを担当。</span>
+            </p>
           </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-period">2004 – 2007</div>
+          <div class="timeline-content">
+            <h3>
+              <span class="en">Independent Design Consultant</span>
+              <span class="ja">フリーランス・シニアデザイナー</span>
+            </h3>
+            <div class="timeline-org">
+              <span class="en">Bengaluru, India</span>
+              <span class="ja">インド・バンガロール</span>
+            </div>
+            <p>
+              <span class="en">Delivered brand identity, print collateral, and publication layouts for corporate and international clients.</span>
+              <span class="ja">国内外の法人・商業クライアント向けに、ブランドアイデンティティ、印刷販促物、出版レイアウト制作を提供。</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-period">1999 – 2004</div>
           <div class="timeline-content">
             <h3>
               <span class="en">Senior Graphic Designer</span>
               <span class="ja">シニア・グラフィックデザイナー</span>
             </h3>
             <div class="timeline-org">
-              <span class="en">Advertising &amp; Brand Communications Agency &bull; Muscat, Oman</span>
-              <span class="ja">総合広告・ブランドコミュニケーション代理店（オマーン・マスカット）</span>
+              <span class="en">Al Zahra Printing Press LLC &bull; Muscat, Oman</span>
+              <span class="ja">アル・ザフラ・プリンティング・プレス（オマーン・マスカット）</span>
             </div>
             <p>
-              <span class="en">Conceptualized and executed print press campaigns, automotive advertising, brand identities, and bilingual marketing collateral across the Middle East.</span>
-              <span class="ja">中東市場における自動車ブランドの新聞・雑誌広告、企業アイデンティティ開発、2言語対応の商業プロモーション制作を企画・統括。</span>
+              <span class="en">Created print advertisements, magazines, packaging, and end-to-end digital pre-press production.</span>
+              <span class="ja">中東地域のブランド向けに、商業広告、雑誌、パッケージデザインおよびデジタルプリプレス・印刷品質管理を一貫して担当。</span>
             </p>
           </div>
         </div>
 
         <div class="timeline-item">
-          <div class="timeline-period">
-            <span class="en">2004 – 2007</span>
-            <span class="ja">2004年 – 2007年</span>
-          </div>
+          <div class="timeline-period">1995 – 1999</div>
           <div class="timeline-content">
             <h3>
-              <span class="en">Graphic &amp; DTP Designer</span>
-              <span class="ja">グラフィック＆DTPデザイナー</span>
+              <span class="en">Graphic Design / DTP</span>
+              <span class="ja">グラフィックデザイン / DTP</span>
             </h3>
             <div class="timeline-org">
-              <span class="en">Commercial Design &amp; Print Studios &bull; India</span>
-              <span class="ja">商業デザイン・印刷制作スタジオ（インド）</span>
+              <span class="en">Everest Dentsu Advertising &bull; Bengaluru, India</span>
+              <span class="ja">エベレスト電通広告（インド・バンガロール）</span>
             </div>
             <p>
-              <span class="en">Produced corporate stationery, packaging layouts, multi-page editorial publications, and press-ready offset print artwork.</span>
-              <span class="ja">企業ステーショナリー、パッケージデザイン、ページ物のエディトリアルレイアウト、およびオフセット印刷用の高精度な入稿データ制作に従事。</span>
+              <span class="en">Developed print ads, branding, direct mail, billboards, and retail POP displays within a global agency network.</span>
+              <span class="ja">大手広告代理店ネットワークにて、印刷広告、ブランディング、DM、屋外広告、店頭POP販促物の企画・デザインおよびDTP制作を担当。</span>
             </p>
           </div>
         </div>
@@ -1247,61 +1276,50 @@
     </div>
   </section>
 
-  <!-- 04 / Contact -->
+  <!-- 04 / Get In Touch -->
   <section id="contact">
     <div class="container">
       <div class="section-eyebrow">
-        <span class="en">04 / Contact</span>
-        <span class="ja">04 / お問い合わせ</span>
+        <span class="en">04 / Get In Touch</span>
+        <span class="ja">04 / ご連絡・ご相談</span>
       </div>
       <h2 class="section-title">
-        <span class="en">Let's discuss your project or opportunity.</span>
-        <span class="ja">プロジェクト・採用に関するご相談</span>
+        <span class="en">Let's create something distinct.</span>
+        <span class="ja">お問い合わせ</span>
       </h2>
+      <p class="section-subtitle">
+        <span class="en">Have a creative leadership role, brand project, or design inquiry? Send a direct message using the form and I will respond promptly.</span>
+        <span class="ja">クリエイティブ統括職やブランドデザインに関するご相談は、こちらのフォームよりお気軽にお問い合わせください。</span>
+      </p>
 
       <div class="contact-grid">
         <div class="contact-info">
           <div class="info-block">
             <div class="info-label">
-              <span class="en">Base Location</span>
-              <span class="ja">現在の拠点</span>
+              <span class="en">Location</span>
+              <span class="ja">所在地</span>
             </div>
             <div class="info-value">
-              <span class="en">Bengaluru, India (Open to Japan &amp; Global Opportunities)</span>
-              <span class="ja">インド・バンガロール（日本およびグローバル案件・採用に対応可能）</span>
+              <span class="en">Bengaluru, Karnataka, India</span>
+              <span class="ja">インド・カルナータカ州バンガロール</span>
             </div>
           </div>
 
           <div class="info-block">
-            <div class="info-label">
-              <span class="en">Core Expertise</span>
-              <span class="ja">主な対応領域</span>
-            </div>
+            <div class="info-label">LinkedIn</div>
             <div class="info-value">
-              <span class="en">Brand Identity &bull; Executive Decks &bull; Campaign Design &bull; UI / Web &bull; Print</span>
-              <span class="ja">ブランディング・経営プレゼン資料・広告キャンペーン・UI/Web・印刷制作</span>
-            </div>
-          </div>
-
-          <div class="info-block">
-            <div class="info-label">
-              <span class="en">Languages</span>
-              <span class="ja">対応言語</span>
-            </div>
-            <div class="info-value">
-              <span class="en">English (Fluent) &bull; Japanese (Portfolio Localized / Translation-Assisted)</span>
-              <span class="ja">英語（ビジネス流暢）・日本語（ポートフォリオ日本語対応・翻訳ツール活用可）</span>
+              <a href="https://www.linkedin.com/in/tvnarayanan" target="_blank" rel="noopener noreferrer">linkedin.com/in/tvnarayanan &#8599;</a>
             </div>
           </div>
         </div>
 
-        <form class="contact-form" id="contact-form">
+        <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
           <input type="hidden" name="access_key" value="195beac0-c740-471c-805f-e0b9d85f6b9d" />
           <input type="checkbox" name="botcheck" style="display: none;" />
 
           <div class="form-group">
             <label for="name">
-              <span class="en">Name</span>
+              <span class="en">Your Name</span>
               <span class="ja">お名前</span>
             </label>
             <input type="text" id="name" name="name" class="form-control" required />
@@ -1309,7 +1327,7 @@
 
           <div class="form-group">
             <label for="email">
-              <span class="en">Email</span>
+              <span class="en">Work Email</span>
               <span class="ja">メールアドレス</span>
             </label>
             <input type="email" id="email" name="email" class="form-control" required />
@@ -1326,7 +1344,7 @@
           <div class="form-group">
             <label for="message">
               <span class="en">Message</span>
-              <span class="ja">お問い合わせ内容</span>
+              <span class="ja">メッセージ内容</span>
             </label>
             <textarea id="message" name="message" class="form-control" required></textarea>
           </div>
